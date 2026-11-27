@@ -1,0 +1,27 @@
+OurRoute engine — third-party notices
+=============================================
+
+The routing engine includes adapted code under the MIT license. The original
+copyright and license notice are included in licenses/prior-engine-MIT.txt.
+
+wireguard-tools (wg), version 1.0.20260223
+Copyright (C) 2015-2026 Jason A. Donenfeld
+License: GPL-2.0-only. See licenses/wireguard-tools-GPLv2.txt.
+Complete source: third-party/wireguard-tools-1.0.20260223.tar.xz
+Upstream: https://git.zx2c4.com/wireguard-tools/
+
+wireguard-go, version 0.0.20250522
+Copyright (C) 2017-2025 WireGuard LLC
+License: MIT. See licenses/wireguard-go-MIT.txt.
+Complete upstream source: third-party/wireguard-go-0.0.20250522.tar.xz
+The build adds the OurRoute overlay to the checksum-verified source.
+Upstream: https://git.zx2c4.com/wireguard-go/
+
+Go runtime and Go modules
+Copyright (c) 2009 The Go Authors
+The binary includes golang.org/x/crypto v0.37.0, golang.org/x/net v0.39.0,
+and golang.org/x/sys v0.32.0. See licenses/go-BSD-3-Clause.txt and
+licenses/go-PATENTS.txt for the license and additional patent grant.
+
+WireGuard is a registered trademark of Jason A. Donenfeld. OurRoute is
+not affiliated with or endorsed by the WireGuard project or VPN providers.

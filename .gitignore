@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+dist/
+/scripts/engine/bin/
+/scripts/engine/mat-app-launcher
+.DS_Store
+*.xcuserstate
+__pycache__/
+*.pyc

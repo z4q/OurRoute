@@ -1,0 +1,10 @@
+--- a/main.go
++++ b/main.go
+@@ -222,7 +222,7 @@
+ 		return
+ 	}
+ 
+-	device := device.NewDevice(tdev, conn.NewDefaultBind(), logger)
++	device := device.NewDevice(wrapTunnelDevice(tdev, logger), conn.NewDefaultBind(), logger)
+ 
+ 	logger.Verbosef("Device started")
