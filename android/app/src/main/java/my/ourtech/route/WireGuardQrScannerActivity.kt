@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
@@ -115,7 +116,8 @@ private fun ScannerScreen(
     onCancel: () -> Unit
 ) {
     val context = LocalContext.current
-    val status = remember { mutableStateOf(context.getString(R.string.qr_point_camera)) }
+    val pointCameraText = stringResource(R.string.qr_point_camera)
+    val status = remember(pointCameraText) { mutableStateOf(pointCameraText) }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = {

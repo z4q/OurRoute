@@ -39,13 +39,20 @@ import kotlinx.coroutines.isActive
 @Composable
 fun NetworkDiagnostics(profile: String?, selectedApps: List<String>) {
     val context = LocalContext.current
+    val notConfigured = stringResource(R.string.diagnostic_not_configured)
+    val noHandshake = stringResource(R.string.diagnostic_no_handshake)
+    val serverResponded = stringResource(R.string.diagnostic_server_responded)
+    val notVerified = stringResource(R.string.diagnostic_not_verified)
+    val networkMonitorActive = stringResource(R.string.diagnostic_network_monitor_active)
+    val networkMonitorUnavailable = stringResource(R.string.diagnostic_network_monitor_unavailable)
+    val networkMonitorInactive = stringResource(R.string.diagnostic_network_monitor_inactive)
     val config = remember(profile) {
         profile?.let { runCatching { Config.parse(ByteArrayInputStream(it.toByteArray(Charsets.UTF_8))) }.getOrNull() }
     }
     val peers = config?.peers.orEmpty()
-    val endpoints = peers.mapNotNull { it.endpoint?.toString() }.distinct().joinToString(", ").ifBlank { context.getString(R.string.diagnostic_not_configured) }
+    val endpoints = peers.mapNotNull { it.endpoint?.toString() }.distinct().joinToString(", ").ifBlank { notConfigured }
     val routes = peers.flatMap { it.allowedIps }
-    val dns = config?.`interface`?.dnsServers.orEmpty().joinToString(", ") { it.hostAddress ?: it.toString() }.ifBlank { context.getString(R.string.diagnostic_not_configured) }
+    val dns = config?.`interface`?.dnsServers.orEmpty().joinToString(", ") { it.hostAddress ?: it.toString() }.ifBlank { notConfigured }
     val ipv4 = routes.any { it.address is Inet4Address && it.mask == 0 }
     val ipv6 = routes.any { it.address is Inet6Address && it.mask == 0 }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -59,8 +66,8 @@ fun NetworkDiagnostics(profile: String?, selectedApps: List<String>) {
     }
     val handshakeAge = if (Connection.latestHandshakeAtMs > 0L && Connection.connected) {
         pluralStringResource(R.plurals.diagnostic_seconds_ago, ((now - Connection.latestHandshakeAtMs).coerceAtLeast(0L) / 1000L).toInt(), ((now - Connection.latestHandshakeAtMs).coerceAtLeast(0L) / 1000L))
-    } else context.getString(R.string.diagnostic_no_handshake)
-    val reachability = if (Connection.recentHandshake && Connection.connected) context.getString(R.string.diagnostic_server_responded) else context.getString(R.string.diagnostic_not_verified)
+    } else noHandshake
+    val reachability = if (Connection.recentHandshake && Connection.connected) serverResponded else notVerified
     val networkType = NetworkTypeLabel.from(context)
     val connectivity = remember(context) { context.getSystemService(android.net.ConnectivityManager::class.java) }
     var ourRoutePath by remember(connectivity) {
@@ -79,9 +86,9 @@ fun NetworkDiagnostics(profile: String?, selectedApps: List<String>) {
         onDispose { runCatching { connectivity.unregisterNetworkCallback(callback) } }
     }
     val networkMonitor = when (Connection.networkMonitoringAvailable) {
-        true -> context.getString(R.string.diagnostic_network_monitor_active)
-        false -> context.getString(R.string.diagnostic_network_monitor_unavailable)
-        null -> context.getString(R.string.diagnostic_network_monitor_inactive)
+        true -> networkMonitorActive
+        false -> networkMonitorUnavailable
+        null -> networkMonitorInactive
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
