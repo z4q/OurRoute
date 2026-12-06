@@ -8,7 +8,7 @@ import org.junit.Test
 class TunnelConfigTest {
     private val profile = """
         [Interface]
-        PrivateKey = AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=8=
+        PrivateKey = AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=
         Address = 10.88.0.2/32
         DNS = 1.1.1.1
         [Peer]
