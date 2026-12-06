@@ -1,0 +1,519 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ui_ourroute_is_locked_0ad7b838" formatted="false">OurRoute is locked</string>
+    <string name="ui_authenticate_with_your_biometr_7703ad13" formatted="false">Authenticate with your biometric or device screen lock to view VPN profiles and routing settings.</string>
+    <string name="ui_waiting_for_authentication_72d296de" formatted="false">Waiting for authentication…</string>
+    <string name="ui_unlock_ourroute_dff0ef09" formatted="false">Unlock OurRoute</string>
+    <string name="ui_the_vpn_service_can_continue_i_e194833a" formatted="false">The VPN service can continue in the background. Quick Settings can disconnect, but cannot start a new connection while the app is locked.</string>
+    <string name="ui_play_on_your_route_792199c1" formatted="false">Play on your route</string>
+    <string name="ui_the_selected_apps_are_routed_t_e5fdf826" formatted="false">The apps offered as launch targets are routed through the active WireGuard tunnel.</string>
+    <string name="ui_ourroute_waits_for_a_recent_wi_7acc608c" formatted="false">OurRoute waits for a recent WireGuard handshake before launching your game.</string>
+    <string name="ui_launch_target_bef079e4" formatted="false">LAUNCH TARGET</string>
+    <string name="ui_select_a_routed_app_2e5ab7fa" formatted="false">Select a routed app</string>
+    <string name="ui_only_apps_selected_for_vpn_rou_7027c5d6" formatted="false">Only apps routed through the VPN can be launched here.</string>
+    <string name="ui_manage_routed_apps_8ac5a145" formatted="false">Manage routed apps</string>
+    <string name="ui_wireguard_profile_faf8286b" formatted="false">WIREGUARD PROFILE</string>
+    <string name="ui_choose_profile_98e5c453" formatted="false">Choose profile</string>
+    <string name="ui_live_tunnel_393ba0a0" formatted="false">LIVE TUNNEL</string>
+    <string name="ui_connect_to_first_handshake_3c49550a" formatted="false">Connect to first handshake</string>
+    <string name="ui_setup_response_not_game_rtt_3b0ed8ac" formatted="false">Setup response, not game RTT</string>
+    <string name="ui_the_setup_response_measures_co_96b8b3d7" formatted="false">The setup response measures Connect to the first observed WireGuard handshake, sampled every 250 ms for 30 seconds and then every second. It is not game-packet latency; OurRoute itself is outside the selected-app tunnel.</string>
+    <string name="ui_server_response_comparison_a836ad20" formatted="false">SERVER RESPONSE COMPARISON</string>
+    <string name="ui_compare_saved_profiles_by_conn_31fd73be" formatted="false">Compare saved profiles by connect-to-first-handshake time.</string>
+    <string name="ui_fastest_observed_median_1_s_2__84f74b8d" formatted="true">Fastest observed median: %1$s · %2$s</string>
+    <string name="ui_no_completed_handshake_measure_2f3075de" formatted="false">No completed handshake measurement</string>
+    <string name="ui_latest_1_s_214b14e7" formatted="true">Latest %1$s</string>
+    <string name="ui_text_1b93795b" formatted="false">—</string>
+    <string name="ui_each_sample_is_measured_from_c_0001eebf" formatted="true">Each sample is measured from Connect until the first observed WireGuard handshake. The median uses the last %1$s samples per profile. This includes local setup time; it is not packet RTT, throughput, or game-server latency. Connect each profile to collect comparable samples.</string>
+    <string name="ui_close_bbfa773e" formatted="false">Close</string>
+    <string name="ui_working_13b7bfca" formatted="false">Working…</string>
+    <string name="ui_launch_1_s_81341850" formatted="true">Launch %1$s</string>
+    <string name="ui_waiting_for_handshake_1d82d4f3" formatted="false">Waiting for handshake…</string>
+    <string name="ui_connect_launch_game_414b3c7f" formatted="false">Connect &amp; launch game</string>
+    <string name="ui_disconnect_ed28e068" formatted="false">Disconnect</string>
+    <string name="ui_retry_vpn_55925de5" formatted="false">Retry VPN</string>
+    <string name="ui_connect_vpn_b1052dff" formatted="false">Connect VPN</string>
+    <string name="ui_reconnect_tunnel_3c68daef" formatted="false">Reconnect tunnel</string>
+    <string name="ui_gaming_mode_b1976f38" formatted="false">GAMING MODE</string>
+    <string name="ui_settings_c7f73bb5" formatted="false">Settings</string>
+    <string name="ui_ourroute_c72373e7" formatted="false">OurRoute</string>
+    <string name="ui_your_route_your_rules_9f4339ee" formatted="false">YOUR ROUTE, YOUR RULES</string>
+    <string name="ui_choose_a_profile_and_the_apps__47e5fadb" formatted="false">Choose a profile and the apps you want to route.</string>
+    <string name="ui_starting_the_vpn_service_4114b8c5" formatted="false">Starting the VPN service…</string>
+    <string name="ui_tunnel_interface_is_active_wai_98e1e94b" formatted="false">Tunnel interface is active; waiting for a server response.</string>
+    <string name="ui_routing_app_traffic_through_th_17e3facd" formatted="false">Routing app traffic through the VPN tunnel.</string>
+    <string name="ui_no_recent_wireguard_handshake__c737baa4" formatted="false">No recent WireGuard handshake. Try reconnecting; app traffic may not work.</string>
+    <string name="ui_rechecking_the_tunnel_after_a__f7f484bd" formatted="false">Rechecking the tunnel after a network change. Selected traffic may use the normal network.</string>
+    <string name="ui_the_vpn_was_interrupted_select_2c51f85f" formatted="false">The VPN was interrupted. Selected apps may use the normal network.</string>
+    <string name="ui_the_vpn_could_not_be_establish_788ac9d6" formatted="false">The VPN could not be established. Review the profile and network, then retry.</string>
+    <string name="ui_vpn_profile_a863ec39" formatted="false">VPN profile</string>
+    <string name="ui_loading_33ce4174" formatted="false">Loading…</string>
+    <string name="ui_import_a_profile_c5e5915c" formatted="false">Import a profile</string>
+    <string name="ui_all_eligible_apps_use_the_vpn_951ff6f6" formatted="false">All eligible apps use the VPN.</string>
+    <string name="ui_1_s_0de1f6d8" formatted="true">%1$s: </string>
+    <string name="ui_no_apps_selected_e3b4e17d" formatted="false">No apps selected</string>
+    <string name="ui_manage_apps_5b7111cd" formatted="false">Manage apps</string>
+    <string name="ui_no_recent_server_handshake_44481bb0" formatted="false">No recent server handshake.</string>
+    <string name="ui_routing_your_selected_apps_thr_6ec519a9" formatted="false">Routing your selected apps through this tunnel.</string>
+    <string name="ui_enable_connection_notification_932afa6d" formatted="false">Enable connection notifications</string>
+    <string name="ui_text_60ecbc7f" formatted="false">›</string>
+    <string name="ui_your_vpn_profile_92003e9a" formatted="false">Your VPN profile</string>
+    <string name="ui_choose_a_wireguard_configurati_4af9d22d" formatted="false">Choose a WireGuard configuration to connect.</string>
+    <string name="ui_1_s_app_rules_a7d6bf86" formatted="true">%1$s app rules</string>
+    <string name="ui_choose_the_apps_you_want_to_ro_01372da1" formatted="false">Choose the apps you want to route.</string>
+    <string name="ui_if_the_vpn_disconnects_selecte_d9af57a5" formatted="false">If the VPN disconnects, selected apps may use the normal network. Android\'s block-without-VPN setting can also block unselected apps.</string>
+    <string name="ui_manage_notifications_displays__f488c96f" formatted="false">Manage notifications, displays and legal information.</string>
+    <string name="ui_network_diagnostics_626fa0a0" formatted="false">Network diagnostics</string>
+    <string name="ui_export_sanitized_diagnostic_re_5abb21e2" formatted="false">Export sanitized diagnostic report</string>
+    <string name="ui_check_for_updates_736b9062" formatted="false">Check for updates</string>
+    <string name="ui_notification_settings_f512a17e" formatted="false">Notification settings</string>
+    <string name="ui_connection_6512ee15" formatted="false">Connection</string>
+    <string name="ui_connection_guard_automatic_rec_9c1bbac6" formatted="false">Connection Guard · automatic recovery</string>
+    <string name="ui_best_effort_recovery_not_a_kil_9cf3b68c" formatted="false">Best-effort recovery; not a kill switch.</string>
+    <string name="ui_handshake_timeout_1_ss_78ebd10e" formatted="true">Initial handshake timeout: %1$ss</string>
+    <string name="settings_handshake_timeout_explanation">If the peer does not respond within this time after connecting, the tunnel is marked degraded. After a verified handshake, an idle peer can remain recent for up to 3 minutes. Automatic recovery is bounded and does not guarantee traffic protection.</string>
+    <string name="ui_1_ss_466ad671" formatted="true">%1$ss</string>
+    <string name="ui_appearance_41def7a0" formatted="false">Appearance</string>
+    <string name="ui_secondary_display_860cd154" formatted="false">Secondary display</string>
+    <string name="ui_remember_dashboard_display_939f0cfb" formatted="false">Remember dashboard display</string>
+    <string name="ui_reopen_ourroute_on_the_screen__868ed1e0" formatted="false">Reopen OurRoute on the screen you last selected. If it is unavailable or renamed, stay on the current screen.</string>
+    <string name="ui_move_ourroute_to_1_s_2bc951f0" formatted="true">Move OurRoute to %1$s</string>
+    <string name="ui_legal_902c91d9" formatted="false">Legal</string>
+    <string name="ui_terms_and_conditions_v_1_s_6e66c983" formatted="true">Terms and Conditions · v%1$s</string>
+    <string name="ui_privacy_policy_v_1_s_806c6126" formatted="true">Privacy Policy · v%1$s</string>
+    <string name="ui_acceptable_use_policy_v_1_s_2d0f795c" formatted="true">Acceptable Use Policy · v%1$s</string>
+    <string name="ui_vpn_risk_disclosure_b2e07370" formatted="false">VPN Risk Disclosure</string>
+    <string name="ui_open_source_licenses_77abda89" formatted="false">Open Source Licenses</string>
+    <string name="ui_about_ourroute_android_1_s_2_s_7845354f" formatted="true">About · OurRoute Android %1$s (%2$s)</string>
+    <string name="ui_data_and_security_d41d31c5" formatted="false">Data and security</string>
+    <string name="ui_biometric_app_lock_692164c4" formatted="false">Biometric app lock</string>
+    <string name="ui_protect_app_screens_with_biome_06a31316" formatted="false">Protect app screens with biometrics or your device screen lock. VPN service continues; Quick Settings can still disconnect.</string>
+    <string name="ui_reset_app_data_f14f4f1a" formatted="false">Reset app data</string>
+    <string name="ui_settings_6976638a" formatted="false">‹ Settings</string>
+    <string name="ui_your_apps_b9f7a812" formatted="false">Your apps</string>
+    <string name="ui_loading_apps_140ddbed" formatted="false">Loading apps…</string>
+    <string name="ui_disconnect_to_change_selection_a7346817" formatted="false">Disconnect to change selection</string>
+    <string name="ui_1_s_included_in_vpn_45475e71" formatted="true">%1$s included in VPN</string>
+    <string name="ui_1_s_excluded_from_vpn_736fc1ee" formatted="true">%1$s excluded from VPN</string>
+    <string name="ui_all_eligible_apps_use_the_vpn_b02c7353" formatted="false">All eligible apps use the VPN</string>
+    <string name="ui_refresh_56e3badc" formatted="false">Refresh</string>
+    <string name="ui_search_apps_ca3ce8f3" formatted="false">Search apps</string>
+    <string name="ui_could_not_load_apps_tap_refres_5719c35f" formatted="false">Could not load apps. Tap Refresh to try again.</string>
+    <string name="ui_no_matching_apps_found_1ab597c7" formatted="false">No matching apps found.</string>
+    <string name="ui_text_43ca686a" formatted="false">★</string>
+    <string name="ui_text_7bd0a5a8" formatted="false">☆</string>
+    <string name="ui_open_source_licenses_30dced67" formatted="false">Open-source licenses</string>
+    <string name="ui_reset_ourroute_data_bd676777" formatted="false">Reset OurRoute data?</string>
+    <string name="ui_this_deletes_saved_vpn_profile_240a3550" formatted="false">This deletes saved VPN profiles, presets, app selections, legal acceptance and local diagnostics from this device. It cannot be undone. Disconnect the VPN before continuing.</string>
+    <string name="ui_delete_local_data_b11c1690" formatted="false">Delete local data</string>
+    <string name="ui_cancel_77dfd213" formatted="false">Cancel</string>
+    <string name="ui_switch_routing_preset_6da3907c" formatted="false">Switch routing preset?</string>
+    <string name="ui_ourroute_will_disconnect_the_c_067e3acd" formatted="true">OurRoute will disconnect the current VPN and reconnect with “%1$s”. Selected apps may use the normal network during the transition; Android does not guarantee a leak-free switch.</string>
+    <string name="ui_disconnect_and_switch_1907ac1d" formatted="false">Disconnect and switch</string>
+    <string name="ui_route_all_eligible_apps_e2474cb1" formatted="false">Route all eligible apps?</string>
+    <string name="ui_no_apps_excluded_2696a466" formatted="false">No apps excluded</string>
+    <string name="ui_1_s_android_may_return_app_tra_4ad6757a" formatted="true">%1$s
+
+Android may return app traffic to the normal network if the VPN stops. This is not a kill switch.</string>
+    <string name="ui_continue_with_this_routing_0e98e013" formatted="false">Continue with this routing</string>
+    <string name="ui_open_an_app_25e55018" formatted="false">Open an app</string>
+    <string name="ui_vpn_is_on_choose_an_app_to_ope_e0868a1b" formatted="false">VPN is on. Choose an app to open. Android may resume an app that is already running.</string>
+    <string name="ui_open_1_s_60f7862a" formatted="true">Open %1$s</string>
+    <string name="ui_your_selected_apps_are_loading_75221013" formatted="false">Your selected apps are loading. You can open them from your launcher.</string>
+    <string name="ui_done_e9b450d1" formatted="false">Done</string>
+    <string name="ui_configuration_and_wireguard_st_dcd6caa6" formatted="false">Configuration and WireGuard status for the active profile.</string>
+    <string name="ui_server_reachability_fe7f7ace" formatted="false">WIREGUARD PEER RESPONSE</string>
+    <string name="ui_routing_configuration_25402254" formatted="false">ROUTING CONFIGURATION</string>
+    <string name="ui_wireguard_counters_22e0a488" formatted="false">WIREGUARD COUNTERS</string>
+    <string name="ui_the_setup_response_is_connect__78d42841" formatted="false">Connect-to-first-handshake is setup-response time, not packet RTT or game-server latency. WireGuard counters are tunnel-wide, not per-app throughput. OurRoute does not measure jitter or packet loss. DNS and IP checks started by OurRoute would use its direct network path, outside the selected-app tunnel. Test routing inside a selected app or with independent selected/unselected probe apps.</string>
+    <string name="ui_no_profile_selected_15ab3768" formatted="false">No profile selected</string>
+    <string name="ui_favorite_1999c885" formatted="false">★ Favorite</string>
+    <string name="ui_favorite_0590f347" formatted="false">☆ Favorite</string>
+    <string name="ui_rename_d3f4cb89" formatted="false">Rename</string>
+    <string name="ui_remove_e963907d" formatted="false">Remove</string>
+    <string name="ui_rename_profile_2a04c805" formatted="false">Rename profile</string>
+    <string name="ui_profile_name_77574766" formatted="false">Profile name</string>
+    <string name="ui_save_efc007a3" formatted="false">Save</string>
+    <string name="ui_remove_profile_7b1b093e" formatted="false">Remove profile?</string>
+    <string name="ui_remove_1_s_from_ourroute_this__1056231d" formatted="true">Remove %1$s from OurRoute? This cannot be undone.</string>
+    <string name="ui_import_a_wireguard_profile_ce00a9d1" formatted="false">Import a WireGuard profile</string>
+    <string name="ui_choose_how_to_add_your_configu_68d95c6a" formatted="false">Choose how to add your configuration. It will be validated and encrypted before saving.</string>
+    <string name="ui_from_file_cd38869a" formatted="false">From file</string>
+    <string name="ui_scan_qr_fd35edb7" formatted="false">Scan QR</string>
+    <string name="ui_paste_config_259fb782" formatted="false">Paste config</string>
+    <string name="ui_qr_image_ed8bf91b" formatted="false">QR image</string>
+    <string name="ui_paste_wireguard_configuration_2b204b49" formatted="false">Paste WireGuard configuration</string>
+    <string name="ui_paste_the_complete_interface_a_2caab0b0" formatted="false">Paste the complete [Interface] and [Peer] sections. The private key stays on this device and is saved in encrypted storage.</string>
+    <string name="ui_ourroute_does_not_read_the_cli_0988a64f" formatted="false">OurRoute does not read the clipboard automatically. Your keyboard or clipboard manager may retain copied text; clear it there when appropriate.</string>
+    <string name="ui_configuration_75416485" formatted="false">Configuration</string>
+    <string name="ui_interface_privatekey_peer_33198154" formatted="false">[Interface]
+PrivateKey = …
+[Peer]…</string>
+    <string name="ui_1_s_131072_characters_f293f835" formatted="true">%1$s / 131072 characters</string>
+    <string name="ui_review_e29a79fe" formatted="false">Review</string>
+    <string name="ui_review_profile_dfa922a2" formatted="false">Review profile</string>
+    <string name="ui_the_configuration_passed_struc_eb4f6f82" formatted="false">The configuration passed structural checks. Secret values are hidden in this review and will be encrypted on this device.</string>
+    <string name="ui_this_profile_does_not_include__abf3a13f" formatted="false">This profile does not include a DNS server. Enter a resolver IP you trust to continue.</string>
+    <string name="ui_dns_server_ip_772d7f53" formatted="false">DNS server IP</string>
+    <string name="ui_saving_56a2285c" formatted="false">Saving…</string>
+    <string name="ui_save_encrypted_profile_6c1e3f43" formatted="false">Save encrypted profile</string>
+    <string name="ui_profile_already_imported_bdb00655" formatted="false">Profile already imported</string>
+    <string name="ui_this_configuration_matches_the_11817481" formatted="true">This configuration matches the saved profile “%1$s”. Select the existing encrypted profile instead of creating a duplicate.</string>
+    <string name="ui_use_existing_profile_9b6e3768" formatted="false">Use existing profile</string>
+    <string name="ui_keep_current_profile_10249d35" formatted="false">Keep current profile</string>
+    <string name="ui_routing_presets_9a6470d7" formatted="false">Routing presets</string>
+    <string name="ui_save_a_profile_app_list_and_ro_d852a1e8" formatted="false">Save a profile, app list and routing mode together for quick connection.</string>
+    <string name="ui_save_current_setup_as_preset_96d0628d" formatted="false">Save current setup as preset</string>
+    <string name="ui_1_s_2_s_3_s_selected_84289cf4" formatted="true">%1$s · %2$s · %3$s selected</string>
+    <string name="ui_launches_1_s_after_handshake_6a7f8975" formatted="true">Launches %1$s after handshake</string>
+    <string name="ui_no_app_launches_automatically_7ade9227" formatted="false">No app launches automatically</string>
+    <string name="ui_automatic_recovery_enabled_dd72c48b" formatted="false">Automatic recovery enabled</string>
+    <string name="ui_connect_b65463cb" formatted="false">Connect</string>
+    <string name="ui_connect_launch_7c32af24" formatted="false">Connect &amp; launch</string>
+    <string name="ui_edit_5301648d" formatted="false">Edit</string>
+    <string name="ui_duplicate_972d5737" formatted="false">Duplicate</string>
+    <string name="ui_delete_f6fdbe48" formatted="false">Delete</string>
+    <string name="ui_no_presets_saved_yet_0f9cd453" formatted="false">No presets saved yet.</string>
+    <string name="ui_quick_connect_961b8123" formatted="false">Quick connect</string>
+    <string name="preset_switch_title">Switch routing preset</string>
+    <string name="preset_switch">Switch</string>
+    <string name="preset_switch_and_launch">Switch &amp; launch</string>
+    <string name="ui_1_s_2_s_3_s_255300ab" formatted="true">%1$s%2$s · %3$s</string>
+    <string name="ui_preset_name_eb39e1d7" formatted="false">Preset name</string>
+    <string name="ui_optional_icon_or_emoji_ee3fc9a1" formatted="false">Optional icon or emoji</string>
+    <string name="ui_application_routing_bb984719" formatted="false">Application routing</string>
+    <string name="ui_applications_to_include_or_exc_5099a906" formatted="false">Applications to include or exclude</string>
+    <string name="ui_optional_app_to_open_after_con_6ff727f2" formatted="false">Optional app to open after connection</string>
+    <string name="ui_none_6eef6648" formatted="false">None</string>
+    <string name="ui_try_automatic_reconnection_0eaec9b6" formatted="false">Try automatic reconnection</string>
+    <string name="ui_android_can_allow_apps_to_use__eb6153ac" formatted="false">Android can allow apps to use the normal network if its VPN stops. Recovery is best effort.</string>
+    <string name="ui_rename_only_07495a30" formatted="false">Rename only</string>
+    <string name="ui_terms_and_conditions_894031ed" formatted="false">Terms and Conditions</string>
+    <string name="ui_version_1_s_effective_2_s_b4c2335f" formatted="true">Version %1$s · Effective %2$s</string>
+    <string name="ui_use_at_your_own_risk_1eb3598e" formatted="false">Use at your own risk</string>
+    <string name="ui_decline_b59cf9ed" formatted="false">Decline</string>
+    <string name="ui_accept_and_continue_e095acf0" formatted="false">Accept and Continue</string>
+    <string name="ui_scan_wireguard_qr_code_1dabab2f" formatted="false">Scan WireGuard QR code</string>
+    <string name="routing_mode_include" formatted="false">Include selected apps</string>
+    <string name="routing_mode_include_description" formatted="false">Only the apps you choose use the VPN.</string>
+    <string name="routing_mode_exclude" formatted="false">Exclude selected apps</string>
+    <string name="routing_mode_exclude_description" formatted="false">Every eligible app uses the VPN except the apps you choose.</string>
+    <string name="routing_mode_all" formatted="false">All apps</string>
+    <string name="routing_mode_all_description" formatted="false">All eligible apps use the VPN. OurRoute itself is excluded by Android.</string>
+    <string name="app_name" formatted="false">OurRoute</string>
+    <string name="nav_home" formatted="false">Home</string>
+    <string name="nav_gaming" formatted="false">Gaming</string>
+    <string name="nav_apps" formatted="false">Apps</string>
+    <string name="nav_profiles" formatted="false">Profiles</string>
+    <string name="nav_settings" formatted="false">Settings</string>
+    <string name="legal_effective_date" formatted="false">December 5, 2026</string>
+    <string name="legal_privacy_policy" formatted="false">Privacy Policy · Version 3 · December 5, 2026
+
+OurRoute is a local network-routing utility. On Android it uses the system VpnService to create a tunnel and apply the application-routing rules that you choose. It sends routed app traffic only through the WireGuard VPN configuration and endpoint that you provide. The VPN server operator can observe traffic that reaches the endpoint; their handling of that traffic is governed by their own policies. OurRoute does not operate or select a VPN server, or run an OurRoute service that receives your routed traffic.
+
+WireGuard configurations, including private keys, are stored in app-private files encrypted with AES-GCM using a non-exportable key held by Android Keystore. Presets and connection benchmark history are also encrypted in app-private storage. Android backup is disabled for this app. App-lock status, app selections and preferences are in app-private unencrypted SharedPreferences. Android handles biometric or device-credential authentication; OurRoute does not receive or store biometric data. Deleting app data or uninstalling may permanently remove the encryption key and stored profiles.
+
+Before reading the launcher-visible app list, OurRoute shows a separate in-app notice explaining that app names and package identifiers are read on this device so you can choose routing targets. Continuing records the notice version and acceptance time in app-private SharedPreferences. You can review or withdraw app-list access under Settings → Legal → App list access. Withdrawing blocks future list reads and VPN connections; saved app choices, favorites, and preset targets remain local until you allow access again or reset app data. OurRoute does not send this app list to OurRoute servers.
+
+The selected application package names and local preferences (such as favorites, notification choice, routing mode, and desired connection state) are stored in app-private SharedPreferences. These preferences are not encrypted by OurRoute. Your app selections are not shared with an OurRoute server.
+
+Connection diagnostics read local Android VPN state and WireGuard counters. Handshake-response samples are stored locally in encrypted storage. The diagnostic report is generated only when you request it and is shared through Android\'s system share sheet; the report omits profile text, keys, endpoint addresses, DNS addresses, app names and package identifiers. If you choose a third-party sharing app, that app\'s own privacy policy applies.
+
+OurRoute contains no analytics, advertising SDK, telemetry service, account system, or OurRoute-operated collection endpoint. The operating system, VPN provider, selected apps, keyboard, clipboard manager, and sharing target may independently process data according to their own settings and policies. OurRoute does not read the clipboard automatically. Pasting a configuration may leave copied text in the keyboard or clipboard manager; clear it there when appropriate.
+
+This policy describes the current Android implementation. No monitored privacy contact has been designated in this project yet; public distribution is blocked on adding one and publishing this policy at a stable URL. Have the policy reviewed for the operator\'s jurisdiction and distribution model before release.</string>
+    <string name="legal_acceptable_use" formatted="false">Acceptable Use Policy · Version 1 · December 5, 2026
+
+Use OurRoute only with VPN configurations and applications you are authorized to use. You are responsible for complying with applicable laws, third-party terms, sanctions, network rules, and the policies of the VPN service and routed applications.
+
+Do not use OurRoute to access systems without authorization, evade lawful safeguards, commit fraud, disrupt services, distribute malware, or infringe another person\'s rights. Do not use the app to redirect traffic for advertising, monetization, or concealment from a service in violation of that service\'s rules.
+
+VPN use may lead third parties to restrict, suspend, or permanently ban accounts. OurRoute does not control VPN operators or third-party enforcement. See the Terms and Conditions and VPN Risk Disclosure for additional information.
+
+This policy is informational and is not legal advice. It should be reviewed by qualified counsel before public distribution.</string>
+    <string name="legal_vpn_risk" formatted="false">VPN Risk Disclosure
+
+Routing an app through a VPN changes the network path and the apparent network address seen by services. A game, app, platform, employer, school, or VPN provider may prohibit or restrict this use. Detection is possible. Outcomes can include account checks, loss of access, suspension, permanent bans, lost progress, lost items or purchases, and other losses.
+
+OurRoute cannot guarantee uninterrupted service, anonymity, undetectability, server performance, or complete prevention of traffic leaks. Android may stop or revoke the VPN, and selected applications may then use the ordinary network. Connection Guard and retry behavior are best-effort recovery controls, not a guaranteed kill switch.
+
+Check the relevant service and VPN-provider rules before connecting. You choose the VPN server and accept responsibility for your use.</string>
+    <string name="legal_privacy_title" formatted="false">Privacy Policy</string>
+    <string name="legal_acceptable_use_title" formatted="false">Acceptable Use Policy</string>
+    <string name="legal_vpn_risk_title" formatted="false">VPN Risk Disclosure</string>
+    <string name="terms_section_about_title" formatted="false">About OurRoute</string>
+    <string name="terms_section_about_body" formatted="false">OurRoute is a network routing utility that lets you route applications you select through VPN configurations you provide.</string>
+    <string name="terms_section_vpn_service_title" formatted="false">Why OurRoute uses Android VPN access</string>
+    <string name="terms_section_vpn_service_body" formatted="false">Android\'s VpnService lets OurRoute create a tunnel and apply the app-routing mode you choose. Routed apps send their traffic through the WireGuard server in the profile you provide; OurRoute does not operate that server. Its operator can observe traffic that reaches the server. OurRoute does not send routed traffic to an OurRoute server. If Android stops or revokes the VPN service, selected apps may use the normal network.</string>
+    <string name="terms_section_responsibility_title" formatted="false">Your responsibility</string>
+    <string name="terms_section_responsibility_body" formatted="false">You are solely responsible for how you use OurRoute and your VPN connections. You must comply with applicable laws and regulations and the terms of service and policies of third-party applications, games, platforms, and VPN providers. You are responsible for obtaining and maintaining valid VPN configurations and protecting your credentials.</string>
+    <string name="terms_section_enforcement_title" formatted="false">Third-party enforcement</string>
+    <string name="terms_section_enforcement_body" formatted="false">Using a VPN may violate third-party policies and may result in account restrictions, temporary suspensions, permanent bans, or loss of access. OurRoute does not guarantee that VPN use is permitted, undetectable, or exempt from enforcement actions. OurRoute is not affiliated with or endorsed by any third-party game, application, platform, or VPN provider.</string>
+    <string name="terms_section_warranties_title" formatted="false">No warranties</string>
+    <string name="terms_section_warranties_body" formatted="false">OurRoute is provided on an “as is” and “as available” basis. We do not guarantee uninterrupted connectivity, performance, anonymity, or complete prevention of traffic leaks.</string>
+    <string name="terms_section_liability_title" formatted="false">Limitation of responsibility</string>
+    <string name="terms_section_liability_body" formatted="false">To the extent permitted by applicable law, OurRoute and its developers are not responsible for account bans or suspensions, loss of access, game progress, virtual items or purchases, financial losses, or other consequences resulting from your use of the application.</string>
+    <string name="terms_use_at_own_risk" formatted="false">Using a VPN may violate the terms of service of certain games, applications or online platforms and may result in account suspension or permanent bans.
+
+OurRoute does not guarantee protection against detection, account restrictions or enforcement actions. You are responsible for ensuring that your VPN usage complies with the applicable terms and policies.
+
+To the extent permitted by applicable law, OurRoute and its developers are not liable for account bans, loss of access, purchases, game progress or other losses resulting from your use of the application.</string>
+    <string name="terms_acceptance_text" formatted="false">I have read and agree to the Terms and Conditions. I understand the risks associated with VPN usage and accept responsibility for my use of OurRoute.</string>
+    <string name="msg_this_display_does_not_allow__7f986da7" formatted="false">This display does not allow OurRoute to open there. Use your device\'s screen controls to move the app.</string>
+    <string name="msg_that_display_is_no_longer_av_2fa2c4aa" formatted="false">That display is no longer available.</string>
+    <string name="msg_could_not_read_this_wireguar_a0fb89a5" formatted="false">Could not read this WireGuard profile.</string>
+    <string name="msg_could_not_import_this_wiregu_6067a2a7" formatted="false">Could not import this WireGuard QR profile.</string>
+    <string name="msg_could_not_read_a_valid_wireg_5d5a361c" formatted="false">Could not read a valid WireGuard QR configuration. Check the image, then try another import method.</string>
+    <string name="msg_the_qr_scan_did_not_return_a_2584b6e4" formatted="false">The QR scan did not return a configuration. Try again or use another import method.</string>
+    <string name="msg_camera_access_was_not_grante_90706164" formatted="false">Camera access was not granted. You can still import a QR image or paste a configuration.</string>
+    <string name="msg_vpn_permission_was_not_grant_13fd4712" formatted="false">VPN permission was not granted.</string>
+    <string name="msg_please_try_connecting_again_efcf2728" formatted="false">Please try connecting again.</string>
+    <string name="msg_set_up_a_screen_lock_or_enro_16db3097" formatted="false">Set up a screen lock or enroll a biometric in Android settings before enabling app lock.</string>
+    <string name="msg_this_device_has_no_camera_ch_1f978354" formatted="false">This device has no camera. Choose a QR image or paste a configuration instead.</string>
+    <string name="msg_could_not_load_routing_prese_0260dbbf" formatted="false">Could not load routing presets.</string>
+    <string name="msg_could_not_read_saved_server__1bfbdd50" formatted="false">Could not read saved server response measurements.</string>
+    <string name="msg_could_not_load_the_saved_pro_6c9854ac" formatted="false">Could not load the saved profile. Please import it again.</string>
+    <string name="msg_waiting_for_a_recent_handsha_b556d1e1" formatted="false">Waiting for a recent handshake before opening the game.</string>
+    <string name="msg_profile_removed_but_its_save_70ed4bad" formatted="false">Profile removed, but its saved response measurements could not be cleared.</string>
+    <string name="msg_ourroute_could_not_save_your_c0ca0172" formatted="false">OurRoute could not save your acceptance. Try again before connecting.</string>
+    <string name="msg_vpn_connections_are_disabled_fb775d37" formatted="false">VPN connections are disabled until you accept the current Terms and Conditions in Settings → Legal.</string>
+    <string name="msg_could_not_open_1_s_refresh_t_38ea11f5" formatted="true">Could not open %1$s. Refresh the app list and try again.</string>
+    <string name="msg_could_not_open_1_s_d9a386f1" formatted="true">Could not open %1$s.</string>
+    <string name="msg_choose_a_saved_vpn_profile_f_edb36255" formatted="false">Choose a saved VPN profile for this preset.</string>
+    <string name="msg_could_not_save_this_preset_5bdd6e38" formatted="false">Could not save this preset.</string>
+    <string name="msg_could_not_update_this_routin_79c7fc30" formatted="false">Could not update this routing preset.</string>
+    <string name="msg_could_not_rename_this_routin_3c5a935a" formatted="false">Could not rename this routing preset.</string>
+    <string name="msg_could_not_duplicate_this_rou_736a8a13" formatted="false">Could not duplicate this routing preset.</string>
+    <string name="msg_could_not_remove_this_preset_19441265" formatted="false">Could not remove this preset.</string>
+    <string name="msg_this_preset_s_profile_was_re_42b0d67b" formatted="false">This preset\'s profile was removed. Choose another profile or delete the preset.</string>
+    <string name="msg_an_app_in_this_preset_is_una_55cab1d3" formatted="false">An app in this preset is unavailable. Refresh the app list, then edit the preset.</string>
+    <string name="msg_could_not_apply_this_routing_0ef93268" formatted="false">Could not apply this routing preset.</string>
+    <string name="msg_switching_routing_preset_sel_25596b48" formatted="false">Switching routing preset. Selected apps may use the normal network during reconnection.</string>
+    <string name="msg_could_not_safely_disconnect__fd5eb167" formatted="false">Could not safely disconnect the current preset. Check Android VPN settings before switching.</string>
+    <string name="msg_select_at_least_one_app_befo_dccc423b" formatted="false">Select at least one app before connecting.</string>
+    <string name="msg_this_isn_t_a_valid_wireguard_8a21e383" formatted="false">This isn\'t a valid WireGuard configuration. Check its sections, keys, addresses, and routes.</string>
+    <string name="msg_this_configuration_needs_att_825b275b" formatted="false">This configuration needs attention before it can be imported.</string>
+    <string name="msg_could_not_validate_or_save_t_d6398c33" formatted="false">Could not validate or save this profile. Check the configuration and available profile storage, then try again.</string>
+    <string name="msg_could_not_update_profiles_pl_fdd96a05" formatted="false">Could not update profiles. Please try again.</string>
+    <string name="msg_select_at_least_one_app_580da89e" formatted="false">Select at least one app.</string>
+    <string name="msg_could_not_connect_check_the__c487251e" formatted="false">Could not connect. Check the profile, network and selected apps.</string>
+    <string name="msg_no_app_is_available_to_share_ad14b75d" formatted="false">No app is available to share the diagnostic report.</string>
+    <string name="msg_could_not_open_the_project_r_de0c376b" formatted="false">Could not open the project releases page.</string>
+    <string name="msg_vpn_is_verified_but_the_sele_86e30896" formatted="false">VPN is verified, but the selected app is no longer installed.</string>
+    <string name="msg_vpn_is_verified_but_android__b6edd11a" formatted="false">VPN is verified, but Android could not open the selected app.</string>
+    <string name="msg_could_not_disconnect_check_a_5d9347c4" formatted="false">Could not disconnect. Check Android\'s VPN settings.</string>
+    <string name="msg_choose_a_vpn_profile_before__389fb7f1" formatted="false">Choose a VPN profile before reconnecting.</string>
+    <string name="msg_reconnecting_the_vpn_selecte_06800127" formatted="false">Reconnecting the VPN. Selected apps may use the normal network during the switch.</string>
+    <string name="msg_manual_reconnect_failed_chec_23e30617" formatted="false">Manual reconnect failed. Check the profile and network; selected apps may use the normal network.</string>
+    <string name="msg_accept_the_current_terms_and_688316b8" formatted="false">Accept the current Terms and Conditions before starting a VPN connection.</string>
+    <string name="appearance_system" formatted="false">System</string>
+    <string name="appearance_light" formatted="false">Light</string>
+    <string name="appearance_dark" formatted="false">Dark</string>
+    <string name="appearance_amoled" formatted="false">AMOLED black</string>
+    <string name="common_game">game</string>
+    <string name="common_not_available">not available</string>
+    <string name="report_title">OurRoute Android diagnostic report</string>
+    <string name="report_app_version" formatted="true">App version: %1$s</string>
+    <string name="report_android_api" formatted="true">Android API: %1$d</string>
+    <string name="report_connection_state" formatted="true">Connection state: %1$s</string>
+    <string name="report_underlying_network" formatted="true">Underlying network: %1$s</string>
+    <string name="report_routing_mode" formatted="true">Routing mode: %1$s</string>
+    <string name="report_selected_app_count" formatted="true">Selected app count: %1$d</string>
+    <string name="report_vpn_duration_seconds" formatted="true">VPN duration seconds: %1$d</string>
+    <string name="report_last_handshake_age_seconds" formatted="true">Last handshake age seconds: %1$s</string>
+    <string name="report_wireguard_received_bytes" formatted="true">WireGuard received bytes: %1$d</string>
+    <string name="report_wireguard_sent_bytes" formatted="true">WireGuard sent bytes: %1$d</string>
+    <string name="report_receive_rate_bytes_second" formatted="true">Receive rate bytes/second: %1$d</string>
+    <string name="report_send_rate_bytes_second" formatted="true">Send rate bytes/second: %1$d</string>
+    <string name="report_ipv4_default_route" formatted="true">IPv4 default route configured: %1$b</string>
+    <string name="report_ipv6_default_route" formatted="true">IPv6 default route configured: %1$b</string>
+    <string name="report_privacy_note">This report omits profile contents, keys, endpoints, DNS addresses, app names, and package identifiers. It contains local VPN status and counters only.</string>
+    <string name="report_share_chooser">Share diagnostic report</string>
+    <string name="dashboard_connection_not_connected">Not connected</string>
+    <string name="dashboard_waiting_for_server">Waiting for server</string>
+    <string name="dashboard_ready">Ready when you are</string>
+    <string name="dashboard_tunnel_verified">Tunnel verified</string>
+    <string name="dashboard_no_recent_handshake">No recent handshake</string>
+    <string name="dashboard_checking_handshake">Checking server handshake</string>
+    <string name="dashboard_handshake_age">Handshake age</string>
+    <string name="dashboard_session">Session</string>
+    <string name="dashboard_download">Download</string>
+    <string name="dashboard_upload">Upload</string>
+    <string name="dashboard_rate_megabytes" formatted="true">%1$.1f MB/s</string>
+    <string name="dashboard_rate_kilobytes" formatted="true">%1$.0f KB/s</string>
+    <string name="dashboard_rate_bytes" formatted="true">%1$d B/s</string>
+    <string name="diagnostic_not_configured">Not configured</string>
+    <string name="diagnostic_no_handshake">No handshake recorded for this session</string>
+    <string name="diagnostic_server_responded">Peer responded to a WireGuard handshake</string>
+    <string name="diagnostic_not_verified">No recent handshake; peer response is unverified</string>
+    <string name="diagnostic_handshake">Peer response</string>
+    <string name="diagnostic_last_response">Last handshake</string>
+    <string name="diagnostic_connect_first_handshake">Connect to first handshake</string>
+    <string name="diagnostic_tunnel_interface">Tunnel interface</string>
+    <string name="diagnostic_active_handshake_separate">Active; handshake is reported separately</string>
+    <string name="diagnostic_disconnected">Disconnected</string>
+    <string name="diagnostic_wireguard_endpoint">WireGuard endpoint</string>
+    <string name="diagnostic_underlying_network">Underlying network</string>
+    <string name="diagnostic_network_change_monitor">Network change monitor</string>
+    <string name="diagnostic_ourroute_app_path">OurRoute app path</string>
+    <string name="diagnostic_ourroute_path_vpn">Android assigns OurRoute to the VPN network</string>
+    <string name="diagnostic_ourroute_path_direct">OurRoute is using the normal network</string>
+    <string name="diagnostic_ourroute_path_no_network">No active network</string>
+    <string name="diagnostic_ourroute_path_unknown">Could not determine the app\'s network</string>
+    <string name="diagnostic_ourroute_path_scope">This checks the default network assigned to OurRoute itself. It does not verify another app\'s traffic or report the public IP seen by a remote server.</string>
+    <string name="report_ourroute_app_path">OurRoute app network: %1$s</string>
+    <string name="diagnostic_network_monitor_active">Active</string>
+    <string name="diagnostic_network_monitor_unavailable">Unavailable; automatic network-change recovery may not work</string>
+    <string name="diagnostic_network_monitor_inactive">Not running</string>
+    <string name="diagnostic_ipv4_default_route">IPv4 default route</string>
+    <string name="diagnostic_ipv6_default_route">IPv6 default route</string>
+    <string name="diagnostic_configured_ipv4">Configured (0.0.0.0/0)</string>
+    <string name="diagnostic_configured_ipv6">Configured (::/0)</string>
+    <string name="diagnostic_tunnel_dns">Tunnel DNS</string>
+    <string name="diagnostic_selected_apps">Selected apps</string>
+    <string name="diagnostic_received">Received</string>
+    <string name="diagnostic_sent">Sent</string>
+    <string name="diagnostic_current_down_up">Current down / up</string>
+    <string name="common_bytes" formatted="true">%1$d B</string>
+    <string name="common_kilobytes" formatted="true">%1$.1f KB</string>
+    <string name="common_megabytes" formatted="true">%1$.1f MB</string>
+    <string name="common_gigabytes" formatted="true">%1$.2f GB</string>
+    <string name="network_unavailable">Unavailable</string>
+    <string name="network_vpn_underlay" formatted="true">%1$s (VPN underlay)</string>
+    <string name="network_vpn_underlay_unavailable">VPN active (underlying network unavailable)</string>
+    <string name="network_wifi">Wi-Fi</string>
+    <string name="network_cellular">Cellular</string>
+    <string name="network_ethernet">Ethernet</string>
+    <string name="network_bluetooth">Bluetooth</string>
+    <string name="network_other">Other</string>
+    <string name="common_not_measured">Not measured</string>
+    <string name="common_unknown">Unknown</string>
+    <string name="profile_name_fallback_selected">this profile</string>
+    <string name="common_milliseconds" formatted="true">%1$d ms</string>
+    <string name="common_seconds" formatted="true">%1$.1f s</string>
+    <string name="connection_auto_reconnect_off">Automatic reconnection is off. Open OurRoute to reconnect manually; selected apps may use the normal network.</string>
+    <string name="connection_reconnect_preference_save_failed">Could not save the automatic-reconnect setting. The current connection state was left unchanged; open OurRoute and try again.</string>
+    <string name="connection_restoring">Restoring the previous VPN connection…</string>
+    <string name="connection_restart_failed">Could not restart the VPN service. Selected apps may use the normal network. Open OurRoute to reconnect.</string>
+    <string name="connection_restore_failed">Could not restore the VPN. Selected apps may use the normal network. Open OurRoute to reconnect.</string>
+    <string name="connection_unexpected_disconnect">The VPN stopped unexpectedly. Selected apps may now use the normal network. Reconnect when ready.</string>
+    <string name="connection_interrupted_auto_off">The VPN was interrupted. Automatic reconnection is off; reconnect manually when ready. Selected apps may use the normal network.</string>
+    <string name="connection_recovery_failed">VPN recovery failed after several attempts. Selected apps may use the normal network. Reconnect when ready.</string>
+    <string name="connection_waiting_network">The network changed or disconnected. Waiting for Android to restore connectivity; selected apps may use the normal network.</string>
+    <string name="connection_rechecking_network">Network changed. Rechecking the VPN tunnel; selected apps may use the normal network during recovery.</string>
+    <string name="connection_handshake_recovering">The server has not completed a recent handshake. Re-establishing the tunnel; selected apps may use the normal network briefly.</string>
+    <string name="connection_handshake_recovery_exhausted">The tunnel was re-established twice but the server still has no recent handshake. Retry manually when the server is reachable; selected app traffic may not work.</string>
+    <string name="connection_terms_could_not_stop">OurRoute could not stop the existing VPN tunnel. Disconnect it in Android VPN settings.</string>
+    <string name="connection_recovered">VPN reconnected after an interruption. Selected apps may have used the normal network during the gap.</string>
+    <string name="tile_unlock">Unlock in OurRoute</string>
+    <string name="tile_review_terms">Review terms</string>
+    <string name="tile_working">Working</string>
+    <string name="tile_connected">Connected</string>
+    <string name="tile_tunnel_active">Tunnel active</string>
+    <string name="tile_awaiting_handshake">Waiting for peer handshake</string>
+    <string name="tile_degraded">Connection degraded · Check VPN</string>
+    <string name="tile_connection_failed">Connection failed</string>
+    <string name="tile_interrupted">Interrupted</string>
+    <string name="tile_reconnecting">Reconnecting</string>
+    <string name="tile_disconnected">Disconnected</string>
+    <string name="tile_connect_failed_message">Could not connect from Quick Settings. Open OurRoute to review the profile and permissions.</string>
+    <string name="tile_disconnect_failed_message">Could not disconnect from Quick Settings. Open Android VPN settings to check the tunnel.</string>
+    <string name="notification_channel_alerts">VPN interruption alerts</string>
+    <string name="notification_vpn_stopped">VPN stopped</string>
+    <string name="notification_selected_apps_may_use_normal_network">Selected apps may use the normal network. Tap to review.</string>
+    <string name="notification_unexpected_stop_long">The VPN stopped unexpectedly. Selected apps may use the normal network. Tap to review.</string>
+    <string name="notification_channel_connection">VPN connection</string>
+    <string name="notification_status_disconnected">VPN disconnected</string>
+    <string name="notification_status_connecting">Connecting to the VPN…</string>
+    <string name="notification_status_waiting_handshake">Tunnel active; waiting for the server</string>
+    <string name="notification_status_connected">VPN connected and responding</string>
+    <string name="notification_status_degraded">VPN tunnel has no recent server response</string>
+    <string name="notification_status_reconnecting">Reconnecting to the VPN…</string>
+    <string name="notification_status_interrupted">VPN interrupted; selected apps may use the normal network</string>
+    <string name="notification_status_failed">VPN connection failed</string>
+    <string name="notification_handshake_missing">Tunnel is active, but the server has not completed a handshake. Selected app traffic may not work.</string>
+    <string name="import_enter_profile_name">Enter a profile name.</string>
+    <string name="preset_missing_profile">Missing profile</string>
+    <string name="common_included">Included</string>
+    <string name="common_excluded">Excluded</string>
+    <string name="state_vpn_disconnected">VPN disconnected</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_tunnel_awaiting_handshake">Tunnel active · awaiting handshake</string>
+    <string name="state_vpn_connected">VPN connected</string>
+    <string name="state_vpn_degraded">VPN degraded</string>
+    <string name="state_reconnecting">Reconnecting…</string>
+    <string name="state_vpn_interrupted">VPN interrupted</string>
+    <string name="state_connection_failed">Connection failed</string>
+    <string name="home_loading_setup">Loading your setup…</string>
+    <string name="home_refresh_apps">Open Apps and refresh the app list.</string>
+    <string name="home_import_profile">Import a VPN profile to get started.</string>
+    <string name="home_select_apps">Select at least one app to connect.</string>
+    <string name="app_lock_unlock">Unlock OurRoute</string>
+    <string name="app_lock_subtitle">Use a biometric or your device screen lock.</string>
+    <string name="app_lock_auth_canceled_enable">Authentication was canceled or unavailable. App lock remains off.</string>
+    <string name="app_lock_auth_canceled_unlock">Authentication wasn\'t completed. Try again to unlock.</string>
+    <string name="app_lock_no_match">No match. Try again.</string>
+    <string name="app_lock_start_failed_enable">Could not start device authentication. App lock remains off.</string>
+    <string name="app_lock_start_failed_unlock">Could not start device authentication. Try again.</string>
+    <string name="common_new_routing_preset">New routing preset</string>
+    <string name="common_edit_routing_preset">Edit routing preset</string>
+    <string name="qr_no_camera">This device has no camera. Choose a QR image or paste a configuration instead.</string>
+    <string name="qr_permission_required">Camera permission is required to scan a QR code.</string>
+    <string name="qr_point_camera">Point the camera at a WireGuard QR code.</string>
+    <string name="qr_camera_disconnected">The camera disconnected. Return to profiles and try scanning again.</string>
+    <string name="qr_camera_access_error">The camera could not start. Check camera access or use another import method.</string>
+    <string name="qr_permission_unavailable">Camera permission is unavailable. Allow camera access in system settings or use another import method.</string>
+    <string name="qr_camera_start_error">The camera could not start. Use a QR image or paste a configuration instead.</string>
+    <string name="qr_preview_failed">The camera preview failed. Use a QR image or paste a configuration instead.</string>
+    <string name="qr_scan_failed">The camera could not start scanning. Use a QR image or paste a configuration instead.</string>
+    <string name="qr_no_usable_camera">No usable camera was found. Choose a QR image or paste a configuration.</string>
+    <string name="qr_no_frames">The camera cannot provide QR-scannable frames.</string>
+    <string name="profile_error_missing_dns">Add a DNS server before connecting.</string>
+    <string name="profile_error_missing_peer">The profile needs at least one VPN peer.</string>
+    <string name="profile_error_app_rules">Remove app-routing rules from the profile and select apps in OurRoute.</string>
+    <string name="profile_error_missing_address">The profile needs a tunnel address.</string>
+    <string name="profile_error_ipv4_default">IPv4 needs AllowedIPs = 0.0.0.0/0 to protect selected apps.</string>
+    <string name="profile_error_ipv6_default">IPv6 needs AllowedIPs = ::/0 to protect selected apps.</string>
+    <string name="profile_error_dns_invalid">Enter a valid DNS server IP address.</string>
+    <string name="profile_error_image_open">Could not open that image.</string>
+    <string name="profile_error_image_decode">That image could not be decoded.</string>
+    <string name="profile_error_image_empty">The selected image is empty. Choose an image containing a WireGuard QR code.</string>
+    <string name="profile_error_image_no_qr">No readable QR code was found in that image. Choose a clearer image or use another import method.</string>
+    <string name="profile_name_wireguard">WireGuard profile</string>
+    <string name="profile_name_scanned">Scanned WireGuard profile</string>
+    <string name="profile_name_pasted">Pasted WireGuard profile</string>
+    <string name="app_inventory_disclosure_title">Access to your app list</string>
+    <string name="app_inventory_disclosure_body">OurRoute reads launcher-visible app names and package IDs on this device so you can choose which apps use your VPN. OurRoute does not send this app list to OurRoute servers. Your app choices and favorites are saved in private app preferences. Apps you route send their network traffic to the VPN endpoint you configured; its operator may see that traffic. Continue to let OurRoute read the app list.</string>
+    <string name="app_inventory_disclosure_continue">Allow app list</string>
+    <string name="app_inventory_disclosure_not_now">Not now</string>
+    <string name="app_inventory_consent_required">Review the app-list access notice before using app routing.</string>
+    <string name="app_inventory_consent_disconnect_failed">OurRoute could not stop the VPN after app-list consent expired. Disconnect it in Android VPN settings.</string>
+    <string name="app_inventory_consent_save_failed">Could not save your app-list access choice. Try again.</string>
+    <string name="app_inventory_access_settings">App list access</string>
+    <string name="app_inventory_consent_status_allowed">App-list access is allowed.</string>
+    <string name="app_inventory_consent_status_not_allowed">App-list access is not allowed. VPN connections stay unavailable until you allow it.</string>
+    <string name="app_inventory_withdraw_title">Withdraw app-list access?</string>
+    <string name="app_inventory_withdraw_body">This stops future app-list reads and VPN connections. Saved app choices, favorites, and preset targets remain in private app storage until you allow access again or reset app data. Disconnect the VPN before withdrawing access.</string>
+    <string name="app_inventory_withdraw_action">Withdraw access</string>
+    <string name="app_inventory_withdraw_disconnect_first">Disconnect the VPN before withdrawing app-list access.</string>
+    <string name="app_inventory_withdraw_disconnect_failed">Could not safely disconnect the VPN. App-list access is still enabled.</string>
+    <string name="app_inventory_withdrawn">App-list access withdrawn. Saved app choices remain on this device.</string>
+    <string name="data_reset_could_not_save_disconnect">Could not safely begin reset because the connection state could not be saved. No local data was removed.</string>
+    <string name="data_reset_disconnect_progress">Disconnecting the VPN before clearing local data…</string>
+    <string name="data_reset_disconnect_failed">OurRoute could not confirm that the VPN disconnected, so saved data was kept. Disconnect the VPN in Android settings, then try again.</string>
+    <string name="data_reset_cleanup_failed">The VPN was disconnected, but local cleanup did not finish. Some saved data may remain; check app storage before using OurRoute again.</string>
+    <string name="app_inventory_consent_allow">Allow app list</string>
+    <string name="tile_review_app_access">Review app-list access</string>
+    <plurals name="benchmark_sample_count">
+        <item quantity="one">Median %1$s · %2$d sample</item>
+        <item quantity="other">Median %1$s · %2$d samples</item>
+    </plurals>
+    <plurals name="dashboard_seconds_ago">
+        <item quantity="one">%1$d second ago</item>
+        <item quantity="other">%1$d seconds ago</item>
+    </plurals>
+    <plurals name="diagnostic_seconds_ago">
+        <item quantity="one">%1$d second ago</item>
+        <item quantity="other">%1$d seconds ago</item>
+    </plurals>
+</resources>

@@ -1,0 +1,35 @@
+OurRoute Android third-party notices
+
+WireGuard Tunnel Library 1.0.20260102: Copyright WireGuard LLC and contributors.
+Apache License 2.0; see licenses/Apache-2.0.txt.
+Source: https://git.zx2c4.com/wireguard-android/
+
+wireguard-go: Copyright WireGuard LLC and contributors. MIT license;
+see licenses/wireguard-go-MIT.txt.
+Source: https://git.zx2c4.com/wireguard-go/
+
+Go runtime and Go modules: Copyright The Go Authors. BSD 3-Clause and
+additional patent grant; see licenses/go-BSD-3-Clause.txt and go-PATENTS.txt.
+The packaged WireGuard native library identifies Go 1.24.3, x/crypto 0.38.0,
+x/net 0.40.0, x/sys 0.33.0, and wireguard-go revision f333402bd9cb in its
+embedded build information.
+
+AndroidX, Kotlin, Kotlin coroutines, Kotlin serialization, JetBrains
+annotations, JSpecify, and Guava ListenableFuture are distributed under the
+Apache License 2.0; see licenses/Apache-2.0.txt. The resolved Android release
+runtime components and versions are listed in RUNTIME_COMPONENTS.txt. For
+Guava ListenableFuture, the license is inherited from its published parent POM.
+
+ZXing Core 3.5.4: Copyright ZXing authors and contributors. Apache License 2.0;
+see licenses/Apache-2.0.txt. Source: https://github.com/zxing/zxing.
+
+Android desugar_jdk_libs 2.1.5 contains OpenJDK-derived code under GPL version
+2 with the Classpath Exception. See licenses/desugar-jdk-gpl2-classpath.txt.
+Corresponding source: https://github.com/google/desugar_jdk_libs/tree/73170c345e6a762fc6a1f0301bb15218850023ef
+This is the upstream release-preparation commit for version 2.1.5. The source
+is packaged beside the APK by scripts/package-release.sh; preserve the full
+bundle when distributing the release APK.
+
+The inventory lists the resolved release runtime classpath and the separate
+core-library desugaring dependency. Repeat the audit when dependencies change;
+distribute the full source-inclusive bundle alongside the release APK.

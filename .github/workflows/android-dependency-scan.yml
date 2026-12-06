@@ -1,0 +1,60 @@
+name: Android dependency vulnerability scan
+
+on:
+  push:
+    paths:
+      - "android/app/gradle.lockfile"
+      - "android/app/build.gradle.kts"
+      - "android/scripts/export_osv_runtime_lock.py"
+      - "android/scripts/tests/test_export_osv_runtime_lock.py"
+      - "android/app/src/main/assets/RUNTIME_COMPONENTS.txt"
+      - ".github/workflows/android-dependency-scan.yml"
+  pull_request:
+    paths:
+      - "android/app/gradle.lockfile"
+      - "android/app/build.gradle.kts"
+      - "android/scripts/export_osv_runtime_lock.py"
+      - "android/scripts/tests/test_export_osv_runtime_lock.py"
+      - "android/app/src/main/assets/RUNTIME_COMPONENTS.txt"
+      - ".github/workflows/android-dependency-scan.yml"
+  schedule:
+    - cron: "40 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-release-runtime-lock:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test runtime-lock export and generate scan input
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          python3 scripts/export_osv_runtime_lock.py app/gradle.lockfile app/build/osv/gradle.lockfile --components-output app/src/main/assets/RUNTIME_COMPONENTS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ourroute-release-runtime-lock
+          path: app/build/osv/gradle.lockfile
+          if-no-files-found: error
+          retention-days: 1
+
+  scan-release-runtime:
+    needs: prepare-release-runtime-lock
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+    with:
+      runs-on: ubuntu-24.04
+      download-artifact: ourroute-release-runtime-lock
+      scan-args: |-
+        --lockfile=./gradle.lockfile
+      upload-sarif: ${{ github.event_name != 'pull_request' }}
+    permissions:
+      actions: read
+      contents: read
+      security-events: write

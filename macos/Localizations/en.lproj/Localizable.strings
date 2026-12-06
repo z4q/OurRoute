@@ -1,0 +1,522 @@
+/* Connection history event */
+"%1$@ · %2$@" = "%1$@ · %2$@";
+
+/* App routing diagnostic summary */
+"%1$d fully in group · %2$d partial · %3$d blocked" = "%1$d fully in group · %2$d partial · %3$d blocked";
+
+/* Protection warning */
+"%1$d running process(es) have no verified firewall rule. Their traffic may use the normal network." = "%1$d running process(es) have no verified firewall rule. Their traffic may use the normal network.";
+
+/* App routing status */
+"%1$d/%2$d observed processes in VPN group" = "%1$d/%2$d observed processes in VPN group";
+
+/* App routing status */
+"%1$d/%2$d processes in VPN group · relaunch needed" = "%1$d/%2$d processes in VPN group · relaunch needed";
+
+/* No comment provided by engineer. */
+"%@" = "%@";
+
+/* No comment provided by engineer. */
+"%@ APPS" = "%@ APPS";
+
+/* No comment provided by engineer. */
+"%@ CONFIG%@" = "%1$@ CONFIG%2$@";
+
+/* No comment provided by engineer. */
+"%@ selected app(s) are running outside their VPN group" = "%@ selected app(s) are running outside their VPN group";
+
+/* No comment provided by engineer. */
+"%@ will quit and reopen with its new network routing. Save your work first." = "%@ will quit and reopen with its new network routing. Save your work first.";
+
+/* No comment provided by engineer. */
+"%@%@ opens" = "%1$@%2$@ opens";
+
+/* No comment provided by engineer. */
+"%@/%@ observed processes in VPN group" = "%1$@/%2$@ observed processes in VPN group";
+
+/* Routed app count */
+"%d apps in VPN group" = "%d apps in VPN group";
+
+/* Quick routing search result summary */
+"%d found · Ranked" = "%d found · Ranked";
+
+/* Overview metric detail */
+"%d running app(s) need relaunch" = "%d running app(s) need relaunch";
+
+/* Firewall state */
+"%d without verified rule" = "%d without verified rule";
+
+/* App error */
+"A profile with that name already exists." = "A profile with that name already exists.";
+
+/* No comment provided by engineer. */
+"Action needs attention" = "Action needs attention";
+
+/* Connection status */
+"Add profile" = "Add profile";
+
+/* Setup troubleshooting guidance */
+"Administrator approval was cancelled. Try setup again when you’re ready." = "Administrator approval was cancelled. Try setup again when you’re ready.";
+
+/* No comment provided by engineer. */
+"ago" = "ago";
+
+/* VPN troubleshooting guidance */
+"Another VPN operation is still running. Wait a moment and try again." = "Another VPN operation is still running. Wait a moment and try again.";
+
+/* Diagnostic field */
+"App routing" = "App routing";
+
+/* Dashboard section title */
+"Applications" = "Applications";
+
+/* No comment provided by engineer. */
+"Apps using the VPN" = "Apps using the VPN";
+
+/* Quick routing status */
+"Blocked by kill switch" = "Blocked by kill switch";
+
+/* No comment provided by engineer. */
+"Browse Applications, switch routing on, then launch it through the VPN." = "Browse Applications, switch routing on, then launch it through the VPN.";
+
+/* Confirmation dialog title */
+"Change routing and relaunch?" = "Change routing and relaunch?";
+
+/* Dashboard section subtitle */
+"Check your connection and protection." = "Check your connection and protection.";
+
+/* No comment provided by engineer. */
+"Choose a profile" = "Choose a profile";
+
+/* Dashboard section subtitle */
+"Choose which apps use the VPN." = "Choose which apps use the VPN.";
+
+/* No comment provided by engineer. */
+"Choose which WireGuard config to use on your next connection." = "Choose which WireGuard config to use on your next connection.";
+
+/* No comment provided by engineer. */
+"Choose your first app" = "Choose your first app";
+
+/* Setup troubleshooting guidance */
+"Close apps still using VPN routing, including their background processes, then try setup again." = "Close apps still using VPN routing, including their background processes, then try setup again.";
+
+/* App error */
+"Connect the VPN first, then choose the apps to route." = "Connect the VPN first, then choose the apps to route.";
+
+/* Tunnel status detail */
+"Connect when ready" = "Connect when ready";
+
+/* Connection status
+   Tunnel status */
+"Connected" = "Connected";
+
+/* Connected profile label */
+"Connected profile: %@" = "Connected profile: %@";
+
+/* Connection history event */
+"Connected · %@" = "Connected · %@";
+
+/* Progress label */
+"Connecting…" = "Connecting…";
+
+/* No comment provided by engineer. */
+"Connection diagnostics" = "Connection diagnostics";
+
+/* No comment provided by engineer. */
+"Connection events will appear here while OurRoute is open." = "Connection events will appear here while OurRoute is open.";
+
+/* No comment provided by engineer. */
+"Connection history" = "Connection history";
+
+/* Connection history event */
+"Connection lost" = "Connection lost";
+
+/* VPN recovery status */
+"Connection lost. Attempting to reconnect…" = "Connection lost. Attempting to reconnect…";
+
+/* VPN recovery status */
+"Connection lost. Reconnect manually because the active profile is unknown." = "Connection lost. Reconnect manually because the active profile is unknown.";
+
+/* No comment provided by engineer. */
+"Connection settings" = "Connection settings";
+
+/* Dashboard section title */
+"Diagnostics" = "Diagnostics";
+
+/* Firewall state */
+"Disabled" = "Disabled";
+
+/* App error */
+"Disconnect the VPN before deleting its active profile." = "Disconnect the VPN before deleting its active profile.";
+
+/* Connection history event
+   Connection status
+   Tunnel state */
+"Disconnected" = "Disconnected";
+
+/* Progress label */
+"Disconnecting…" = "Disconnecting…";
+
+/* No comment provided by engineer. */
+"DNS servers in the VPN profile are not applied. Apps using macOS DNS may resolve names outside the VPN." = "DNS servers in the VPN profile are not applied. Apps using macOS DNS may resolve names outside the VPN.";
+
+/* No comment provided by engineer. */
+"DNS uses your Mac’s settings" = "DNS uses your Mac’s settings";
+
+/* Firewall state */
+"Enabled" = "Enabled";
+
+/* No comment provided by engineer. */
+"Endpoint · %@WireGuard config" = "Endpoint · %@WireGuard config";
+
+/* Diagnostic field */
+"Engine" = "Engine";
+
+/* App error */
+"Enter a profile name using letters, numbers, periods, underscores, or hyphens." = "Enter a profile name using letters, numbers, periods, underscores, or hyphens.";
+
+/* Diagnostic field */
+"Firewall (PF)" = "Firewall (PF)";
+
+/* Diagnostic field */
+"Firewall app groups" = "Firewall app groups";
+
+/* Protection warning */
+"Firewall protection for running VPN-group processes could not be checked." = "Firewall protection for running VPN-group processes could not be checked.";
+
+/* Diagnostic field */
+"Group process protection" = "Group process protection";
+
+/* Profile list empty state */
+"Import a WireGuard .conf file. Profiles are stored locally with restricted file permissions." = "Import a WireGuard .conf file. Profiles are stored locally with restricted file permissions.";
+
+/* App error */
+"Import or select a WireGuard profile before connecting." = "Import or select a WireGuard profile before connecting.";
+
+/* Progress label */
+"Importing config…" = "Importing config…";
+
+/* Quick routing status */
+"In VPN" = "In VPN";
+
+/* Overview metric */
+"IN VPN GROUP" = "IN VPN GROUP";
+
+/* Engine state */
+"Installed" = "Installed";
+
+/* Diagnostic field */
+"Interface" = "Interface";
+
+/* Tunnel status detail */
+"Interface is active" = "Interface is active";
+
+/* Diagnostic field */
+"Last checked" = "Last checked";
+
+/* Handshake status label */
+"Last handshake ·" = "Last handshake ·";
+
+/* Diagnostic field */
+"Latest handshake" = "Latest handshake";
+
+/* No comment provided by engineer. */
+"Launch at login" = "Launch at login";
+
+/* No comment provided by engineer. */
+"Live process routing" = "Live process routing";
+
+/* No comment provided by engineer. */
+"macOS may use separate system processes for some apps." = "macOS may use separate system processes for some apps.";
+
+/* Dashboard section subtitle */
+"Manage your WireGuard configurations." = "Manage your WireGuard configurations.";
+
+/* App list empty state */
+"No apps found" = "No apps found";
+
+/* Quick routing empty state */
+"No apps to show yet" = "No apps to show yet";
+
+/* App list empty state
+   Quick routing empty state */
+"No matching apps" = "No matching apps";
+
+/* Process list empty state */
+"No matching processes" = "No matching processes";
+
+/* No comment provided by engineer. */
+"No profile selected" = "No profile selected";
+
+/* Profile list empty state */
+"No profiles yet" = "No profiles yet";
+
+/* Handshake status label */
+"No recent handshake ·" = "No recent handshake ·";
+
+/* No comment provided by engineer. */
+"No running apps found." = "No running apps found.";
+
+/* No comment provided by engineer. */
+"No VPN profile is selected yet." = "No VPN profile is selected yet.";
+
+/* No interface placeholder */
+"None" = "None";
+
+/* Handshake state */
+"None reported" = "None reported";
+
+/* Quick routing status */
+"Normal" = "Normal";
+
+/* Handshake state */
+"Not available" = "Not available";
+
+/* Diagnostic status */
+"Not checked" = "Not checked";
+
+/* Engine state */
+"Not installed" = "Not installed";
+
+/* App routing status */
+"Not running" = "Not running";
+
+/* Profile selection status */
+"Not selected" = "Not selected";
+
+/* No comment provided by engineer. */
+"Observed" = "Observed";
+
+/* Tunnel status */
+"Offline" = "Offline";
+
+/* No comment provided by engineer. */
+"Only selected apps enter the tunnel." = "Only selected apps enter the tunnel.";
+
+/* Process list empty state */
+"Open an app or refresh to see its processes here." = "Open an app or refresh to see its processes here.";
+
+/* Quick routing empty state */
+"Open an app or search to find one." = "Open an app or search to find one.";
+
+/* Progress label */
+"Opening app…" = "Opening app…";
+
+/* No comment provided by engineer. */
+"OurRoute" = "OurRoute";
+
+/* Dashboard section title */
+"Overview" = "Overview";
+
+/* Quick routing status */
+"Partly in VPN group" = "Partly in VPN group";
+
+/* No comment provided by engineer. */
+"Per-app routing" = "Per-app routing";
+
+/* Quick routing search result summary
+   Quick routing sort summary */
+"Pinned · Running · Recent" = "Pinned · Running · Recent";
+
+/* No comment provided by engineer. */
+"PRIVATE APP ROUTING" = "PRIVATE APP ROUTING";
+
+/* Dashboard section title */
+"Processes" = "Processes";
+
+/* No comment provided by engineer. */
+"Protection needs attention" = "Protection needs attention";
+
+/* No comment provided by engineer. */
+"Quick routing" = "Quick routing";
+
+/* No comment provided by engineer. */
+"Quit these in Activity Monitor, then try setup again." = "Quit these in Activity Monitor, then try setup again.";
+
+/* App routing status */
+"Ready · launches in VPN group" = "Ready · launches in VPN group";
+
+/* No comment provided by engineer. */
+"Reconnect after a connection loss" = "Reconnect after a connection loss";
+
+/* VPN recovery status */
+"Reconnect paused: the kill switch could not be verified. Check the VPN and firewall." = "Reconnect paused: the kill switch could not be verified. Check the VPN and firewall.";
+
+/* VPN recovery status */
+"Reconnect stopped: the previous VPN profile is missing." = "Reconnect stopped: the previous VPN profile is missing.";
+
+/* No comment provided by engineer. */
+"Relaunch each app to move its new processes into the VPN group. Save work first." = "Relaunch each app to move its new processes into the VPN group. Save work first.";
+
+/* Quick routing status */
+"Relaunch needed" = "Relaunch needed";
+
+/* Confirmation dialog title */
+"Relaunch this app?" = "Relaunch this app?";
+
+/* No comment provided by engineer. */
+"Rename profile" = "Rename profile";
+
+/* Progress label */
+"Repairing protection…" = "Repairing protection…";
+
+/* No comment provided by engineer. */
+"Retries the same profile when the kill switch can be verified." = "Retries the same profile when the kill switch can be verified.";
+
+/* Dashboard section subtitle */
+"Review running app processes." = "Review running app processes.";
+
+/* No comment provided by engineer. */
+"Review the latest local status. A tunnel and VPN group do not by themselves prove internet traffic is working." = "Review the latest local status. A tunnel and VPN group do not by themselves prove internet traffic is working.";
+
+/* Tunnel state */
+"Running" = "Running";
+
+/* No comment provided by engineer. */
+"Running apps" = "Running apps";
+
+/* App routing status */
+"Running outside VPN" = "Running outside VPN";
+
+/* App routing status */
+"Running outside VPN group · relaunch needed" = "Running outside VPN group · relaunch needed";
+
+/* Unsupported app routing reason */
+"Safari can't be routed because WebKit sends its connections through system processes." = "Safari can't be routed because WebKit sends its connections through system processes.";
+
+/* No comment provided by engineer. */
+"Saved profiles" = "Saved profiles";
+
+/* Quick routing status */
+"Selected" = "Selected";
+
+/* No comment provided by engineer. */
+"Selected VPN profile" = "Selected VPN profile";
+
+/* App routing status */
+"Selected · tunnel disconnected" = "Selected · tunnel disconnected";
+
+/* App error */
+"Set up the VPN engine first." = "Set up the VPN engine first.";
+
+/* Progress label */
+"Setting up…" = "Setting up…";
+
+/* Connection status */
+"Setup needed" = "Setup needed";
+
+/* Connection status */
+"Status unavailable" = "Status unavailable";
+
+/* Progress label */
+"Switching profile…" = "Switching profile…";
+
+/* Generic troubleshooting guidance */
+"The action couldn’t be completed. Try again, then check Details for the reason." = "The action couldn’t be completed. Try again, then check Details for the reason.";
+
+/* App error */
+"The app did not quit. Close it and try again." = "The app did not quit. Close it and try again.";
+
+/* No comment provided by engineer. */
+"The app will quit and reopen through the VPN. Save your work first." = "The app will quit and reopen through the VPN. Save your work first.";
+
+/* No comment provided by engineer. */
+"The parent app will quit and reopen. Save your work before changing its route." = "The parent app will quit and reopen. Save your work before changing its route.";
+
+/* No comment provided by engineer. */
+"The report includes status and aggregate counts. It excludes profile and app names, addresses, keys, file paths and error messages." = "The report includes status and aggregate counts. It excludes profile and app names, addresses, keys, file paths and error messages.";
+
+/* VPN troubleshooting guidance */
+"The selected VPN profile is missing or unreadable. Import it again and reconnect." = "The selected VPN profile is missing or unreadable. Import it again and reconnect.";
+
+/* VPN troubleshooting guidance */
+"The VPN configuration couldn’t be read. Check the config with your VPN provider and import it again." = "The VPN configuration couldn’t be read. Check the config with your VPN provider and import it again.";
+
+/* App launch troubleshooting guidance */
+"The VPN connected, but some apps couldn’t be relaunched. Check Details and try launching them again." = "The VPN connected, but some apps couldn’t be relaunched. Check Details and try launching them again.";
+
+/* App error */
+"The VPN engine is not included in this app build. Rebuild OurRoute with its bundled engine." = "The VPN engine is not included in this app build. Rebuild OurRoute with its bundled engine.";
+
+/* Protection warning */
+"The VPN engine is not set up, so protection for running VPN-group processes cannot be checked." = "The VPN engine is not set up, so protection for running VPN-group processes cannot be checked.";
+
+/* Setup troubleshooting guidance */
+"The VPN engine needs permission. Open the dashboard and set up the engine again." = "The VPN engine needs permission. Open the dashboard and set up the engine again.";
+
+/* VPN troubleshooting guidance */
+"The VPN server didn’t respond. Check your internet connection and profile, then try again." = "The VPN server didn’t respond. Check your internet connection and profile, then try again.";
+
+/* No comment provided by engineer. */
+"This app was already open when routing was selected. Save your work, then relaunch it to apply VPN routing." = "This app was already open when routing was selected. Save your work, then relaunch it to apply VPN routing.";
+
+/* No comment provided by engineer. */
+"This changes the profile’s display name and local filename." = "This changes the profile’s display name and local filename.";
+
+/* No comment provided by engineer. */
+"This permanently removes the saved WireGuard config from this Mac. The active config can only be removed after disconnecting." = "This permanently removes the saved WireGuard config from this Mac. The active config can only be removed after disconnecting.";
+
+/* No comment provided by engineer. */
+"This running app is in a protected routing group while the VPN is off. Connect the VPN, or turn off routing and relaunch the app to use your normal connection." = "This running app is in a protected routing group while the VPN is off. Connect the VPN, or turn off routing and relaunch the app to use your normal connection.";
+
+/* Quick routing empty state */
+"Try another app name." = "Try another app name.";
+
+/* Overview metric */
+"TUNNEL" = "TUNNEL";
+
+/* Diagnostic field */
+"Tunnel" = "Tunnel";
+
+/* Quick routing status */
+"Tunnel off" = "Tunnel off";
+
+/* Firewall state
+   Quick routing status
+   Tunnel state */
+"Unavailable" = "Unavailable";
+
+/* Missing value placeholder */
+"unavailable" = "unavailable";
+
+/* App routing status */
+"Unavailable · WebKit system traffic" = "Unavailable · WebKit system traffic";
+
+/* Firewall state */
+"Unknown" = "Unknown";
+
+/* Missing profile placeholder */
+"Unknown profile" = "Unknown profile";
+
+/* No comment provided by engineer. */
+"Update the VPN engine" = "Update the VPN engine";
+
+/* Progress label */
+"Updating routes…" = "Updating routes…";
+
+/* App list empty state */
+"Use Refresh to scan your Applications folders again." = "Use Refresh to scan your Applications folders again.";
+
+/* App launch error */
+"VPN connected, but some selected apps did not launch:\n%@" = "VPN connected, but some selected apps did not launch:\n%@";
+
+/* No comment provided by engineer. */
+"VPN for your apps" = "VPN for your apps";
+
+/* Overview metric */
+"VPN PROFILE" = "VPN PROFILE";
+
+/* Dashboard section title */
+"VPN profiles" = "VPN profiles";
+
+/* Overview metric detail */
+"WireGuard configuration" = "WireGuard configuration";
+
+/* No comment provided by engineer. */
+"WireGuard profiles" = "WireGuard profiles";
+
+/* No comment provided by engineer. */
+"WORKSPACE" = "WORKSPACE";
+
+/* Dashboard section subtitle */
+"Your connection at a glance." = "Your connection at a glance.";
