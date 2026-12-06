@@ -114,7 +114,8 @@ build with `--write-locks --write-verification-metadata sha256`; then rerun the
 same build without those flags to verify the checked-in metadata.
 The Gradle Wrapper also pins its distribution SHA-256, so use `./gradlew`
 instead of a separately installed Gradle version. It currently runs Gradle
-8.14.8; see the dependency audit for the wrapper update and security notes.
+9.6.0 to meet AGP 9.4's minimum; see the dependency audit for the full
+toolchain compatibility details.
 
 The current instrumentation tests use isolated preferences, random vault files,
 and unique Keystore aliases. Check the device's VPN status before and after any

@@ -1,6 +1,6 @@
 # Dependency inventory and license checks
 
-The 109 locked release runtime dependency coordinates resolved on 6 December
+The 118 locked release runtime dependency coordinates resolved on 6 December
 2026 are listed in `app/src/main/assets/RUNTIME_COMPONENTS.txt`. The list is
 generated from Gradle's release runtime lock before CI builds and release
 packaging; a regression test checks that it contains only sorted runtime
@@ -48,29 +48,31 @@ unsigned.
 
 ## Current Android build library versions
 
-The app currently uses Kotlin Gradle Plugin and Compose compiler plugin 2.2.10,
-AGP 8.13.0, Gradle 8.14.8, Compose BOM 2025.08.00, Lifecycle Runtime KTX
-2.10.0, and Kotlin coroutines Android 1.11.0. The module dependency lock and
-SHA-256 verification metadata were regenerated together and validated by a
-clean build. The current release runtime inventory contains 109 locked
+The Android app uses Kotlin/Compose compiler plugin 2.5.0, AGP 9.4.1, Gradle
+9.6.0, Compose BOM 2026.12.00, Lifecycle Runtime KTX 2.11.1, and Kotlin
+coroutines Android 1.11.0. It compiles against API 37.2 while keeping
+`targetSdk` at 36 so runtime platform behavior does not change as part of this
+toolchain update. The release runtime inventory contains 118 locked
 coordinates.
 
-Two newer stable releases were deliberately not selected for the API 36 build.
-Lifecycle 2.11.1 currently requires compile SDK 37 and AGP 9.1 or later; a trial
-build with the current AGP 8.13.0 and compile SDK 36 failed AAR metadata checks.
-The November 2026 Compose BOM 2026.11.01 includes Compose 1.13 and requires
-compile SDK 37.1, beyond this project's API 36 baseline. Keep the compatible
-Lifecycle 2.10.0 and Compose BOM 2025.08.00 until the Android SDK and AGP are
-upgraded together and the app is revalidated on supported devices. See the
-official [Lifecycle release notes](https://developer.android.com/jetpack/androidx/releases/lifecycle)
-and [Compose November 2026 release notes](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release).
+AGP 9's built-in Kotlin support replaced `org.jetbrains.kotlin.android`; the
+Compose compiler plugin remains explicitly pinned at 2.5.0. Kotlin's published
+compatibility table lists AGP through 9.4.1 for Kotlin 2.5.0, so this project
+uses AGP 9.4.1 instead of the incompatible 9.5.3 proposed by Dependabot PR #1.
+AGP 9.4 requires Gradle 9.6 and supports API 37.2. The Compose 2026.12.00 BOM
+and Lifecycle 2.11.1 now pass AAR metadata checks at API 37.2. The app also
+declares `material-icons-core` directly because its UI imports those APIs.
+See the official [Kotlin/AGP compatibility table](https://kotlinlang.org/docs/gradle-configure-project.html),
+[AGP 9.4 release notes](https://developer.android.com/build/releases/agp-9-4-0-release-notes),
+[AGP built-in Kotlin migration guide](https://developer.android.com/build/migrate-to-built-in-kotlin),
+[Compose dependency setup](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler),
+and [Lifecycle release notes](https://developer.android.com/jetpack/androidx/releases/lifecycle).
 
-Kotlin coroutines Android was advanced to 1.11.0. An attempted Kotlin Gradle
-Plugin 2.4.20 trial caused D8/R8 8.13.6 to emit Kotlin metadata rewrite errors;
-that compiler change was reverted. Keep the tested Kotlin plugin until AGP/R8
-is upgraded to a version validated for newer Kotlin metadata. Android's
-[Kotlin and D8/R8 compatibility table](https://developer.android.com/build/kotlin-support)
-documents the required R8 version for Kotlin 2.4.
+The app's dependency lock, Gradle plugin/artifact SHA-256 verification
+metadata, and runtime inventory were regenerated and consumed successfully by
+a second clean build without generation flags. The Kotlin 2.4.20 / older AGP
+trial recorded below is historical; the new Kotlin 2.5.0, AGP 9.4.1 and
+Gradle 9.6.0 stack now passes both debug compilation and R8 release shrinking.
 
 ## CI dependency update controls
 
@@ -92,12 +94,10 @@ guards repeatability for a fixed CI toolchain; it does not prove identical
 artifacts across OS/JDK/SDK environments or release-signing identities. Its
 hosted result remains unverified until GitHub runs the updated workflow.
 
-The Gradle Wrapper is pinned to Gradle 8.14.8 with the official binary
-distribution SHA-256. This patch release includes Gradle security fixes; see
-the [8.14.8 release notes](https://docs.gradle.org/8.14.8/release-notes.html)
-and [published distribution checksums](https://gradle.org/release-checksums/).
-The wrapper update changes the build tool only; Android application dependency
-versions and their lock/checksum metadata are unchanged.
+The Gradle Wrapper is pinned to Gradle 9.6.0 with the official binary
+distribution SHA-256; AGP 9.4 requires at least Gradle 9.6. See the
+[9.6.0 release notes](https://docs.gradle.org/9.6.0/release-notes.html) and
+[published distribution checksums](https://gradle.org/release-checksums/).
 
 The separate `.github/workflows/android-dependency-scan.yml` checks the
 `releaseRuntimeClasspath` lock entries weekly and on relevant changes. The
@@ -239,9 +239,9 @@ runner and artifact behavior is considered remotely validated.
 ## Remaining distribution review
 
 License notices and the pinned desugaring source archive are bundled with the
-release artifacts. OSV-Scanner 2.7.1 reported no known advisories among the 109
-locked release runtime dependency versions when the filtered lockfile was
-scanned directly on 6 December 2026. An earlier scan of the full 274-package
+release artifacts. The previous OSV-Scanner 2.7.1 report covered the old 109
+locked release runtime dependency versions; rerun the filtered scan for the
+current 118-coordinate inventory before distribution. An earlier scan of the full 274-package
 Gradle lock file found 83 advisories across 16 package/version combinations,
 all mapped to `_internal-unified-test-platform-*` build/test configurations
 and absent from `releaseRuntimeClasspath`; these are toolchain findings and

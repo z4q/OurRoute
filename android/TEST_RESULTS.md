@@ -19,6 +19,33 @@ successful build as proof of platform behavior.
 | Documentation and licensing | **Present and locally packaged.** User/developer guides, architecture notes, test results, dependency audit, privacy/legal documents, third-party notices, and checksummed APK bundle are included. The complete bundle must accompany redistribution. |
 | Required validation | **Partial by design of current environment.** Existing AYN Thor and Android 16 emulator results are recorded below. No device is currently visible to ADB, so the newest network callback policy and remaining hardware scenarios could not be exercised in this run. |
 
+## 6 December 2026 — Android toolchain and dependency upgrade
+
+- Updated AGP to 9.4.1, Gradle to 9.6.0, Kotlin/Compose compiler plugin to
+  2.5.0, Compose BOM to 2026.12.00, and Lifecycle Runtime KTX to 2.11.1.
+  Migrated from `org.jetbrains.kotlin.android` to AGP's built-in Kotlin
+  support. Compile SDK is API 37.2; target SDK remains 36.
+- Regenerated the app dependency lock and SHA-256 verification metadata and
+  refreshed `RUNTIME_COMPONENTS.txt` to 118 release runtime coordinates.
+  Added an explicit Compose Material icon-core dependency used directly by the
+  UI. Fixed configuration-aware Compose string lookup findings surfaced by
+  the newer lint checks.
+- A clean build with metadata-generation flags passed unit tests, lint, debug,
+  instrumentation-test, and R8-shrunk unsigned release APK tasks. Repeated the
+  same clean build without generation flags; it also passed.
+- `scripts/verify-reproducible-build.sh` produced byte-identical debug and
+  unsigned release APKs in this environment. Debug SHA-256:
+  `04629b8e25677c37e8c83772d5b532969fc86c7373fd2a267c2ae35d180033fb`;
+  unsigned release SHA-256:
+  `f0b8f5a67a9aadbf16adcc91bf7d37b4fdaebfc28eb7f8b57e23e9027816183c`.
+- Local ADB showed no connected device or emulator. On GitHub, the first clean
+  build exposed a missing Linux AAPT2 verification checksum and the dependency
+  scan exposed an artifact path rooted incorrectly; both were fixed. The
+  updated build, workflow lint, and OSV scan pass. The emulator runner cannot
+  install `platforms;android-37` from its SDK channel, so hosted instrumentation
+  coverage is limited to API 35/36 while the app compiles against API 37.2.
+  API 35/36 emulator tests and reproducible-build checks are still running.
+
 ### Remaining external or device-side checks
 
 - Connect a supported Android device to run the pending live exclude/all-app,
