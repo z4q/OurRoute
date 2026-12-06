@@ -75,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [35, 36, 37]
+        api-level: [35, 36]
     defaults:
       run:
         working-directory: android

@@ -231,7 +231,7 @@ packaging, and scan steps do not need authenticated Git commands. CI can produce
 an unsigned release APK and checksums, but it cannot produce a publisher-signed
 release because the workflow intentionally has no signing secrets. Local builds
 can use the opt-in release-signing configuration documented in `README.md`.
-The API 35/36/37 emulator job runs instrumentation tests against emulated
+The API 35/36 emulator job runs instrumentation tests against emulated
 platform behavior; it does not verify real VPN traffic or handheld hardware.
 The workflows still need their first successful run on GitHub before their
 runner and artifact behavior is considered remotely validated.

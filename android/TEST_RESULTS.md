@@ -38,10 +38,13 @@ successful build as proof of platform behavior.
   `04629b8e25677c37e8c83772d5b532969fc86c7373fd2a267c2ae35d180033fb`;
   unsigned release SHA-256:
   `f0b8f5a67a9aadbf16adcc91bf7d37b4fdaebfc28eb7f8b57e23e9027816183c`.
-- Local ADB showed no connected device or emulator. The revised hosted API
-  35/36/37 instrumentation jobs, including the new API 37 emulator, still need
-  a GitHub Actions run. The previous OSV scan covered the prior dependency
-  inventory and must be repeated for this lock before distribution.
+- Local ADB showed no connected device or emulator. On GitHub, the first clean
+  build exposed a missing Linux AAPT2 verification checksum and the dependency
+  scan exposed an artifact path rooted incorrectly; both were fixed. The
+  updated build, workflow lint, and OSV scan pass. The emulator runner cannot
+  install `platforms;android-37` from its SDK channel, so hosted instrumentation
+  coverage is limited to API 35/36 while the app compiles against API 37.2.
+  API 35/36 emulator tests and reproducible-build checks are still running.
 
 ### Remaining external or device-side checks
 
