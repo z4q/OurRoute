@@ -17,7 +17,7 @@ final class VPNModel: ObservableObject {
     @Published private(set) var activeProfile: String?
     @Published private(set) var processes: [RunningProcess] = []
     @Published private(set) var desiredApps: Set<String> = []
-    @Published private(set) var launchCounts: [String: Int] = [:]
+    @Published private(set) var foregroundOpenCounts: [String: Int] = [:]
     @Published private(set) var lastUsedApps: [String: Date] = [:]
     @Published private(set) var pinnedApps: Set<String> = []
     @Published private(set) var connectionObservedAt: Date?
@@ -43,7 +43,6 @@ final class VPNModel: ObservableObject {
     private var hasObservedStatus = false
     @Published var requestedProfileImport = false
     @Published var errorMessage: String?
-    private var launchObserver: NSObjectProtocol?
     private var activationObserver: NSObjectProtocol?
 
     private let home = NSHomeDirectory()
@@ -93,30 +92,18 @@ final class VPNModel: ObservableObject {
     private var profilesDirectory: URL { configDirectory.appendingPathComponent("profiles", isDirectory: true) }
 
     init() {
-        loadLaunchCounts()
+        loadForegroundOpenCounts()
         loadRecentApps()
         if let data = UserDefaults.standard.data(forKey: "connectionHistory"),
            let history = try? JSONDecoder().decode([ConnectionEvent].self, from: data) { connectionHistory = history }
         pinnedApps = Set(UserDefaults.standard.stringArray(forKey: "quickRoutingPinnedApps") ?? [])
-        launchObserver = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.didLaunchApplicationNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] notification in
-            guard let application = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
-                  application.bundleIdentifier != Bundle.main.bundleIdentifier,
-                  let path = application.bundleURL?.standardizedFileURL.path else { return }
-            Task { @MainActor [weak self] in
-                self?.recordLaunch(at: path)
-            }
-        }
         activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [weak self] notification in
             guard let application = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
                   application.bundleIdentifier != Bundle.main.bundleIdentifier,
                   let path = application.bundleURL?.standardizedFileURL.path else { return }
-            Task { @MainActor [weak self] in self?.recordRecentApp(at: path) }
+            Task { @MainActor [weak self] in self?.recordForegroundOpen(at: path) }
         }
         for app in NSWorkspace.shared.runningApplications {
             if let path = app.bundleURL?.standardizedFileURL.path, let date = app.launchDate,
@@ -128,8 +115,8 @@ final class VPNModel: ObservableObject {
         }
     }
 
-    func launchCount(for appID: String) -> Int {
-        launchCounts[appID, default: 0]
+    func foregroundOpenCount(for appID: String) -> Int {
+        foregroundOpenCounts[appID, default: 0]
     }
 
     func rankedApps(_ apps: [RoutedApp]) -> [RoutedApp] {
@@ -137,8 +124,8 @@ final class VPNModel: ObservableObject {
             if pinnedApps.contains(lhs.id) != pinnedApps.contains(rhs.id) {
                 return pinnedApps.contains(lhs.id)
             }
-            let leftCount = launchCount(for: lhs.id)
-            let rightCount = launchCount(for: rhs.id)
+            let leftCount = foregroundOpenCount(for: lhs.id)
+            let rightCount = foregroundOpenCount(for: rhs.id)
             if leftCount != rightCount { return leftCount > rightCount }
             let leftRecent = lastUsedApps[lhs.id] ?? .distantPast
             let rightRecent = lastUsedApps[rhs.id] ?? .distantPast
@@ -197,11 +184,13 @@ final class VPNModel: ObservableObject {
         connectedProfile = profile
     }
 
-    private func loadLaunchCounts() {
-        let file = configDirectory.appendingPathComponent("app-launch-counts.json")
+    private func loadForegroundOpenCounts() {
+        // Launch notifications also include background starts initiated by macOS.
+        // Use a fresh store for foreground activations so old, misleading counts do not carry over.
+        let file = configDirectory.appendingPathComponent("app-foreground-open-counts.json")
         guard let data = try? Data(contentsOf: file),
               let counts = try? JSONDecoder().decode([String: Int].self, from: data) else { return }
-        launchCounts = counts.filter { $0.value > 0 }
+        foregroundOpenCounts = counts.filter { $0.value > 0 }
     }
 
     private func loadRecentApps() {
@@ -211,7 +200,8 @@ final class VPNModel: ObservableObject {
         lastUsedApps = dates
     }
 
-    private func recordRecentApp(at path: String) {
+    private func recordForegroundOpen(at path: String) {
+        foregroundOpenCounts[path, default: 0] += 1
         lastUsedApps[path] = Date()
         let file = configDirectory.appendingPathComponent("app-last-used.json")
         do {
@@ -219,21 +209,10 @@ final class VPNModel: ObservableObject {
                                                     attributes: [.posixPermissions: 0o700])
             try JSONEncoder().encode(lastUsedApps).write(to: file, options: .atomic)
             try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+            let countsFile = configDirectory.appendingPathComponent("app-foreground-open-counts.json")
+            try JSONEncoder().encode(foregroundOpenCounts).write(to: countsFile, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: countsFile.path)
         } catch { }
-    }
-
-    private func recordLaunch(at path: String) {
-        launchCounts[path, default: 0] += 1
-        recordRecentApp(at: path)
-        let file = configDirectory.appendingPathComponent("app-launch-counts.json")
-        do {
-            try FileManager.default.createDirectory(at: configDirectory, withIntermediateDirectories: true,
-                                                    attributes: [.posixPermissions: 0o700])
-            try JSONEncoder().encode(launchCounts).write(to: file, options: .atomic)
-            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
-        } catch {
-            // The in-memory ranking still works if the local history file cannot be written.
-        }
     }
 
     func refresh() {
