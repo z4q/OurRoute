@@ -14,7 +14,7 @@ struct AppRow: View {
     let launchAction: () -> Void
     var isPinned = false
     var pinAction: (() -> Void)? = nil
-    var openCount: Int? = nil
+    var foregroundActivationCount: Int? = nil
     @State private var confirmation: RowConfirmation?
 
     private enum RowConfirmation: Equatable {
@@ -52,7 +52,7 @@ struct AppRow: View {
                 .resizable().frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 3) {
                 Text(app.name).font(.system(size: 12, weight: .semibold))
-                Text(openCount.map { "\(status.0) · \(String.localizedStringWithFormat(NSLocalizedString("Launches: %d", comment: "App launch count"), $0))" } ?? status.0)
+                Text(foregroundActivationCount.map { "\(status.0) · \(String.localizedStringWithFormat(NSLocalizedString("Foreground activations: %d", comment: "App foreground activation count"), $0))" } ?? status.0)
                     .font(.system(size: 10)).foregroundStyle(status.1)
             }
             Spacer()

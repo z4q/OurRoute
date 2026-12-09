@@ -33,7 +33,7 @@ struct MenuBarQuickAppRow: View {
                 .resizable().frame(width: 25, height: 25).clipShape(RoundedRectangle(cornerRadius: 6))
             VStack(alignment: .leading, spacing: 2) {
                 Text(app.name).font(.system(size: 10, weight: .semibold)).lineLimit(1)
-                Text("\(app.isRunning ? "Running · " : "")\(model.launchCount(for: app.id)) opens")
+                Text("\(app.isRunning ? "Running · " : "")\(model.foregroundOpenCount(for: app.id)) foreground activations")
                     .font(.system(size: 9, weight: .medium)).foregroundStyle(.white.opacity(0.48))
                 if model.blockedAppIDs.contains(app.id) || (app.isSelected && app.isRunning && !app.isRouted && model.isConnected) {
                     Button { showsStatusHelp = true } label: {

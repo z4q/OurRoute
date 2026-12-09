@@ -391,7 +391,7 @@ struct DashboardView: View {
                          ? "Add a WireGuard profile to connect before enabling app routing."
                          : (model.isConnected ? "Switch an app on to route it. It will be relaunched into the VPN group." : "Connect your VPN first, then choose which apps to route."))
                         .font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
-                    Text("Pin apps to keep them first. Launch counts update while OurRoute is open.")
+                    Text("Pin apps to keep them first. Counts track when macOS brings apps to the foreground while OurRoute is open.")
                         .font(.system(size: 10)).foregroundStyle(.white.opacity(0.38))
                 }
                 Spacer()
@@ -431,7 +431,7 @@ struct DashboardView: View {
                                action: { model.toggle(app) }, launchAction: { model.launch(app) },
                                isPinned: model.pinnedApps.contains(app.id),
                                pinAction: { model.togglePin(app.id) },
-                               openCount: model.launchCount(for: app.id))
+                               foregroundActivationCount: model.foregroundOpenCount(for: app.id))
                         if app.id != visibleApps.last?.id { Divider().overlay(.white.opacity(0.07)).padding(.leading, 59) }
                     }
                 }.padding(7).tunnelPanel()

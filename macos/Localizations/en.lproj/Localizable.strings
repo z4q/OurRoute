@@ -318,8 +318,8 @@
    Quick routing sort summary */
 "Pinned · Opens · Recent" = "Pinned · Opens · Recent";
 
-/* App launch count */
-"Launches: %d" = "Launches: %d";
+/* App foreground activation count */
+"Foreground activations: %d" = "Foreground activations: %d";
 
 /* No comment provided by engineer. */
 "PRIVATE APP ROUTING" = "PRIVATE APP ROUTING";
