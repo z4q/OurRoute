@@ -138,8 +138,11 @@ OurRoute cannot recover a profile from a lost local key.
   mode only after reviewing its warning.
 - **Apps** searches and refreshes launcher-visible packages, marks favorites,
   and lets you choose include-selected, exclude-selected, or all-app routing.
-  The list refreshes on resume and after an explicit refresh. Newly installed
-  apps might not appear until Android exposes them to the launcher query.
+  The list refreshes on resume and after an explicit refresh. With optional
+  Android Usage Access, recently used apps rise to the top; Usage Access is read
+  locally only for sorting. Without it, favorites and selected apps come first,
+  then apps are sorted by name. Newly installed apps might not appear until
+  Android exposes them to the launcher query.
 - **Profiles** imports, selects, favorites, renames, and removes WireGuard
   profiles. Import options are file, QR scan/image, and paste. A profile can be
   active without connecting; changing the profile used by a live tunnel

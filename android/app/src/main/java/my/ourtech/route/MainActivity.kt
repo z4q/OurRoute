@@ -7,6 +7,8 @@ import android.annotation.SuppressLint
 import android.Manifest
 import android.app.NotificationManager
 import android.app.ActivityOptions
+import android.app.AppOpsManager
+import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,6 +23,7 @@ import androidx.core.net.toUri
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
 import android.content.res.Configuration
 import android.provider.OpenableColumns
 import android.provider.Settings
@@ -81,6 +84,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private data class AppChoice(val name: String, val packageName: String)
+private data class AppInventorySnapshot(val apps: List<AppChoice>, val lastUsed: Map<String, Long>)
 private data class PendingImport(val name: String, val config: String, val missingDns: Boolean)
 private data class PendingConnection(val config: String, val packages: Set<String>, val launchPackage: String?, val mode: ApplicationRoutingMode)
 
@@ -105,6 +109,8 @@ class MainActivity : ComponentActivity() {
     private var pendingRoutingWarning by mutableStateOf<PendingConnection?>(null)
     private var pendingPresetSwitch by mutableStateOf<RoutingPreset?>(null)
     private var apps by mutableStateOf(listOf<AppChoice>())
+    private var appLastUsed by mutableStateOf(emptyMap<String, Long>())
+    private var usageAccessEnabled by mutableStateOf(false)
     private var appsLoading by mutableStateOf(true)
     private var appsAvailable by mutableStateOf(false)
     private var appLoadGeneration = 0
@@ -521,9 +527,12 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-            val visibleApps = remember(apps, selected, search, favoriteApps) {
+            val visibleApps = remember(apps, selected, search, favoriteApps, appLastUsed) {
                 apps.filter { it.name.contains(search, ignoreCase = true) || it.packageName.contains(search, ignoreCase = true) }
-                    .sortedWith(compareByDescending<AppChoice> { it.packageName in favoriteApps }.thenByDescending { it.packageName in selected }.thenBy { it.name.lowercase() })
+                    .sortedWith(compareByDescending<AppChoice> { it.packageName in favoriteApps }
+                        .thenByDescending { appLastUsed[it.packageName] ?: 0L }
+                        .thenByDescending { it.packageName in selected }
+                        .thenBy { it.name.lowercase() })
             }
             LaunchedEffect(Connection.recentHandshake, Connection.launchAfterHandshake, Connection.showOpenAppsAfterHandshake) {
                 if (Connection.recentHandshake && Connection.connected) {
@@ -942,6 +951,19 @@ class MainActivity : ComponentActivity() {
                                         TextButton(onClick = { appInventoryDisclosureDeclinedThisSession = false; refreshApps() }, enabled = !appsLoading, modifier = Modifier.ourRouteDpadFocusRing()) { Text(stringResource(R.string.ui_refresh_56e3badc)) }
                                     }
                                     OutlinedTextField(value = search, onValueChange = { search = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(16.dp), label = { Text(stringResource(R.string.ui_search_apps_ca3ce8f3)) })
+                                    if (!usageAccessEnabled) {
+                                        Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(14.dp)) {
+                                            Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(stringResource(R.string.app_usage_sort_title), style = MaterialTheme.typography.labelLarge)
+                                                    Text(stringResource(R.string.app_usage_sort_explanation), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                }
+                                                TextButton(onClick = { openUsageAccessSettings() }, modifier = Modifier.ourRouteDpadFocusRing()) {
+                                                    Text(stringResource(R.string.app_usage_sort_enable))
+                                                }
+                                            }
+                                        }
+                                    }
                                     if (!appsLoading && !appsAvailable && !AppInventoryConsentStore.from(applicationContext).hasAcceptedCurrentVersion()) {
                                         Text(stringResource(R.string.app_inventory_consent_required), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                                         TextButton(onClick = { appInventoryDisclosureDeclinedThisSession = false; refreshApps() }, modifier = Modifier.ourRouteDpadFocusRing()) {
@@ -1190,6 +1212,25 @@ class MainActivity : ComponentActivity() {
         getSharedPreferences("favorites", MODE_PRIVATE).edit { putStringSet("apps", favoriteApps) }
     }
 
+    private fun hasAppUsageAccess(): Boolean {
+        val appOps = getSystemService(AppOpsManager::class.java)
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
+    }
+
+    private fun openUsageAccessSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        } catch (_: Exception) {
+            message = getString(R.string.app_usage_sort_settings_unavailable)
+        }
+    }
+
     private fun toggleFavoriteProfile() {
         val id = profiles.activeId ?: return
         favoriteProfiles = if (id in favoriteProfiles) favoriteProfiles - id else favoriteProfiles + id
@@ -1424,17 +1465,33 @@ class MainActivity : ComponentActivity() {
         }
         val generation = ++appLoadGeneration
         appsLoading = true
+        val hasUsageAccess = hasAppUsageAccess()
+        usageAccessEnabled = hasUsageAccess
         lifecycleScope.launch {
             try {
-                val found = withContext(Dispatchers.IO) {
+                val inventory = withContext(Dispatchers.IO) {
                     val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-                    packageManager.queryIntentActivities(launcher, 0).map {
+                    val found = packageManager.queryIntentActivities(launcher, 0).map {
                         AppChoice(it.loadLabel(packageManager).toString(), it.activityInfo.packageName)
-                    }.filter { it.packageName != packageName }.distinctBy { it.packageName }.sortedBy { it.name.lowercase() }
+                    }.filter { it.packageName != packageName }.distinctBy { it.packageName }
+                    val lastUsed = if (hasUsageAccess) {
+                        val now = System.currentTimeMillis()
+                        runCatching {
+                            getSystemService(UsageStatsManager::class.java)
+                                .queryUsageStats(UsageStatsManager.INTERVAL_DAILY, now - 30L * 24 * 60 * 60 * 1000, now)
+                                .orEmpty()
+                                .asSequence()
+                                .filter { it.lastTimeUsed > 0L }
+                                .groupBy { it.packageName }
+                                .mapValues { (_, stats) -> stats.maxOf { it.lastTimeUsed } }
+                        }.getOrDefault(emptyMap())
+                    } else emptyMap()
+                    AppInventorySnapshot(found, lastUsed)
                 }
                 if (generation != appLoadGeneration) return@launch
-                apps = found
-                val remaining = selected.intersect(found.map { it.packageName }.toSet())
+                apps = inventory.apps
+                appLastUsed = inventory.lastUsed
+                val remaining = selected.intersect(inventory.apps.map { it.packageName }.toSet())
                 if (remaining != selected) {
                     selected = remaining
                     getSharedPreferences("selection", MODE_PRIVATE).edit { putStringSet("packages", remaining) }

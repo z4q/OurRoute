@@ -14,8 +14,10 @@ struct DashboardView: View {
     @State private var searchQuery = ""
 
     private var visibleApps: [RoutedApp] {
-        guard !searchQuery.isEmpty else { return model.apps }
-        return model.apps.filter { $0.name.localizedCaseInsensitiveContains(searchQuery) }
+        let matching = searchQuery.isEmpty
+            ? model.apps
+            : model.apps.filter { $0.name.localizedCaseInsensitiveContains(searchQuery) }
+        return model.rankedApps(matching)
     }
 
     private var visibleProcesses: [RunningProcess] {
@@ -313,11 +315,11 @@ struct DashboardView: View {
                 }.padding(15).tunnelPanel()
             } else {
                 VStack(spacing: 0) {
-                    ForEach(Array(model.apps.filter { $0.isSelected }.prefix(5))) { app in
+                    ForEach(Array(model.rankedApps(model.apps.filter { $0.isSelected }).prefix(5))) { app in
                         AppRow(app: app, isBusy: model.isWorking, isConnected: model.isConnected,
                                isEngineInstalled: model.isEngineInstalled,
                                action: { model.toggle(app) }, launchAction: { model.launch(app) })
-                        if app.id != model.apps.filter({ $0.isSelected }).prefix(5).last?.id { Divider().overlay(.white.opacity(0.07)).padding(.leading, 56) }
+                        if app.id != model.rankedApps(model.apps.filter { $0.isSelected }).prefix(5).last?.id { Divider().overlay(.white.opacity(0.07)).padding(.leading, 56) }
                     }
                 }.padding(6).tunnelPanel()
             }
