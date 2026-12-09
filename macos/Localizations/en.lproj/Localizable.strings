@@ -316,7 +316,7 @@
 
 /* Quick routing search result summary
    Quick routing sort summary */
-"Pinned · Running · Recent" = "Pinned · Running · Recent";
+"Pinned · Recent · Running" = "Pinned · Recent · Running";
 
 /* No comment provided by engineer. */
 "PRIVATE APP ROUTING" = "PRIVATE APP ROUTING";

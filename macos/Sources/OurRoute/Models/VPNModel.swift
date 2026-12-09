@@ -137,10 +137,12 @@ final class VPNModel: ObservableObject {
             if pinnedApps.contains(lhs.id) != pinnedApps.contains(rhs.id) {
                 return pinnedApps.contains(lhs.id)
             }
-            if lhs.isRunning != rhs.isRunning { return lhs.isRunning }
             let leftRecent = lastUsedApps[lhs.id] ?? .distantPast
             let rightRecent = lastUsedApps[rhs.id] ?? .distantPast
             if leftRecent != rightRecent { return leftRecent > rightRecent }
+            // A recently used app stays near the top after it exits. Running
+            // state only breaks ties so unrelated open apps cannot push it down.
+            if lhs.isRunning != rhs.isRunning { return lhs.isRunning }
             let leftCount = launchCount(for: lhs.id)
             let rightCount = launchCount(for: rhs.id)
             if leftCount != rightCount { return leftCount > rightCount }

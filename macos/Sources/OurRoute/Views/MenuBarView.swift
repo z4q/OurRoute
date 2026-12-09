@@ -126,7 +126,7 @@ struct MenuBarView: View {
                 Text("Quick routing").font(.system(size: 12, weight: .bold))
                 Spacer()
                 Text(appSearch.isEmpty
-                     ? NSLocalizedString("Pinned · Running · Recent", comment: "Quick routing sort summary")
+                     ? NSLocalizedString("Pinned · Recent · Running", comment: "Quick routing sort summary")
                      : String.localizedStringWithFormat(NSLocalizedString("%d found · Ranked", comment: "Quick routing search result summary"), quickApps.count))
                     .font(.system(size: 9, weight: .medium)).foregroundStyle(.white.opacity(0.42))
             }.padding(.top, 1)

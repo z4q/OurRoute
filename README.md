@@ -89,7 +89,8 @@ traffic keeps its normal route. Its SwiftUI dashboard includes:
   common actions.
 - **Applications** to search installed apps, refresh the list, set their route,
   and launch or relaunch them. Frequently used apps can be pinned and the
-  menu-bar list ranks pinned, running, and recently opened apps above the rest.
+  menu-bar list ranks pinned apps first, then recently used apps (even after
+  they close), followed by other running apps.
 - **Processes** to find a running copy by process and diagnose why a route change
   has not taken effect yet.
 - **VPN profiles** to import and manage WireGuard `.conf` profiles and select
@@ -103,7 +104,8 @@ explains how to interpret tunnel state, the app's process route, and firewall
 verification separately.
 
 The menu-bar popover offers connection controls, search, and a ranked app list
-that brings pinned, running, and recently used apps forward. You can connect the
+that brings pinned and recently used apps forward, even after they close, then
+shows other running apps. You can connect the
 tunnel before selecting any apps. macOS binds an app's routing identity when
 its process starts, so a route change requires quitting and launching that app
 again through OurRoute. Installing or updating the privileged helper requires
