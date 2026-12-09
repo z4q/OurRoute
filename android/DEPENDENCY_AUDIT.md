@@ -151,6 +151,13 @@ optional at install time and requested at runtime only when the user chooses
   persistent VPN service), `POST_NOTIFICATIONS` (optional alerts), and
   `CAMERA` (optional QR scanning). Launcher-app visibility is declared through
   a narrow `<queries>` intent; there is no `QUERY_ALL_PACKAGES` permission.
+  `PACKAGE_USAGE_STATS` is optional and is used only when the user explicitly
+  grants Usage Access in Android Settings. It reads recent foreground-use times
+  locally to rank the app chooser; OurRoute does not persist or upload this
+  history. The in-app prompt explains the purpose before opening Usage Access
+  settings. Android requires this special access to query `UsageStatsManager`;
+  review its distribution disclosure alongside installed-app visibility before
+  any Play release ([API reference](https://developer.android.com/reference/android/app/usage/UsageStatsManager)).
   The Storage Access Framework handles profile and QR-image selection without
   storage permissions. Always-on VPN is currently opted out in the VPN service
   manifest. Android supports per-app routing with always-on; OurRoute has not

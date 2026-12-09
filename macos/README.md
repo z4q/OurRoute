@@ -80,7 +80,9 @@ The switch saves a routing choice; an already running app must be relaunched to 
 The dashboard is split into five work areas:
 
 - **Overview** shows tunnel and profile status, protection warnings, and shortcuts to common actions.
-- **Applications** lists supported installed apps. Search the list, refresh it after installing an app, select its VPN route, and launch or relaunch it.
+- **Applications** lists supported installed apps, with pinned, running, recently
+  used, and frequently launched apps ranked first. Search the list, refresh it
+  after installing an app, select its VPN route, and launch or relaunch it.
 - **Processes** shows running processes and process IDs to help identify which copy of an app is open. Selecting an app does not migrate a process that is already running.
 - **VPN profiles** imports `.conf` files, selects the active profile, and manages saved profile names and entries.
 - **Diagnostics** reports the observed tunnel and firewall protection state. If protection cannot be confirmed, the app displays that uncertainty instead of treating it as verified.
@@ -143,7 +145,9 @@ Profile import and engine setup are separate steps. The profile provides tunnel 
 - Safari and other WebKit apps are shown but cannot be routed because their network traffic uses system processes.
 - Profiles support one peer and an IPv4 tunnel address. IPv6-only tunnels and multiple peers are unsupported. Profile DNS settings are not applied; macOS keeps its existing DNS configuration. The profile MTU is used when provided, otherwise 1420.
 - Imported profiles are stored with owner-only permissions. A changed profile takes effect on the next connection.
-- The menu-bar app ranking uses local pin, running, recently-used, and launch-count information. It is kept on the Mac and is used to sort the quick-routing list.
+- App ranking uses local pin, running, recently-used, and launch-count information
+  to sort both the Applications page and menu-bar quick-routing list. This history
+  stays on the Mac.
 - The bundled engine and app are built for the architecture of the Mac doing the build. Separate Apple silicon and Intel builds are needed if distributing to both architectures.
 
 ## Troubleshooting
