@@ -137,13 +137,15 @@ final class VPNModel: ObservableObject {
             if pinnedApps.contains(lhs.id) != pinnedApps.contains(rhs.id) {
                 return pinnedApps.contains(lhs.id)
             }
-            if lhs.isRunning != rhs.isRunning { return lhs.isRunning }
-            let leftRecent = lastUsedApps[lhs.id] ?? .distantPast
-            let rightRecent = lastUsedApps[rhs.id] ?? .distantPast
-            if leftRecent != rightRecent { return leftRecent > rightRecent }
             let leftCount = launchCount(for: lhs.id)
             let rightCount = launchCount(for: rhs.id)
             if leftCount != rightCount { return leftCount > rightCount }
+            let leftRecent = lastUsedApps[lhs.id] ?? .distantPast
+            let rightRecent = lastUsedApps[rhs.id] ?? .distantPast
+            if leftRecent != rightRecent { return leftRecent > rightRecent }
+            // Open frequency leads; recency breaks ties, so an old favorite
+            // cannot outrank an app the user opens every day.
+            if lhs.isRunning != rhs.isRunning { return lhs.isRunning }
             let leftPriority = (lhs.isSelected ? 2 : 0) + (lhs.isRunning ? 1 : 0)
             let rightPriority = (rhs.isSelected ? 2 : 0) + (rhs.isRunning ? 1 : 0)
             if leftPriority != rightPriority { return leftPriority > rightPriority }

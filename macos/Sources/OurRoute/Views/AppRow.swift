@@ -12,6 +12,9 @@ struct AppRow: View {
     let isEngineInstalled: Bool
     let action: () -> Void
     let launchAction: () -> Void
+    var isPinned = false
+    var pinAction: (() -> Void)? = nil
+    var openCount: Int? = nil
     @State private var confirmation: RowConfirmation?
 
     private enum RowConfirmation: Equatable {
@@ -49,9 +52,21 @@ struct AppRow: View {
                 .resizable().frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 3) {
                 Text(app.name).font(.system(size: 12, weight: .semibold))
-                Text(status.0).font(.system(size: 10)).foregroundStyle(status.1)
+                Text(openCount.map { "\(status.0) · \(String.localizedStringWithFormat(NSLocalizedString("Launches: %d", comment: "App launch count"), $0))" } ?? status.0)
+                    .font(.system(size: 10)).foregroundStyle(status.1)
             }
             Spacer()
+            if let pinAction {
+                Button(action: pinAction) {
+                    Image(systemName: isPinned ? "pin.fill" : "pin")
+                        .font(.system(size: 11))
+                        .foregroundStyle(isPinned ? Color.cyan : .white.opacity(0.45))
+                        .frame(width: 24, height: 24).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help(isPinned ? "Unpin \(app.name)" : "Pin \(app.name) to the top")
+                .accessibilityLabel(isPinned ? "Unpin \(app.name)" : "Pin \(app.name) to the top")
+            }
             Button(app.isRunning ? "Relaunch" : "Launch") { request(.launch) }
                 .buttonStyle(.bordered).controlSize(.small)
                 .help(app.isSelected ? "Launch this app in the VPN routing group" : "Launch this app outside the VPN")
